@@ -312,34 +312,34 @@ export const LogicLesson: React.FC<LogicLessonProps> = ({
               Visual Set Logic (Euler Diagram)
             </div>
 
-            <svg viewBox="0 0 280 230" className="w-full max-w-[270px] h-auto">
+            <svg viewBox="0 0 300 245" className="w-full max-w-[290px] h-auto">
               {activeSyl === 'socrates' && (
                 <g>
                   <circle
-                    cx="140"
-                    cy="115"
-                    r="96"
+                    cx="150"
+                    cy="122"
+                    r="102"
                     fill="rgba(52, 211, 168, 0.10)"
                     stroke="#34d3a8"
                     strokeWidth="2"
                   />
-                  <text x="140" y="38" textAnchor="middle" fill="#34d3a8" fontSize="12" fontWeight="700">
+                  <text x="150" y="42" textAnchor="middle" fill="#34d3a8" fontSize="12" fontWeight="700">
                     All Mortals
                   </text>
                   <circle
-                    cx="140"
-                    cy="128"
-                    r="60"
+                    cx="150"
+                    cy="136"
+                    r="62"
                     fill="rgba(96, 165, 250, 0.14)"
                     stroke="#60a5fa"
                     strokeWidth="2"
                   />
-                  <text x="140" y="88" textAnchor="middle" fill="#60a5fa" fontSize="12" fontWeight="700">
+                  <text x="150" y="96" textAnchor="middle" fill="#60a5fa" fontSize="12" fontWeight="700">
                     All Humans
                   </text>
-                  <circle cx="140" cy="142" r="9" fill="#f0b444" />
-                  <text x="140" y="168" textAnchor="middle" fill="#f0b444" fontSize="12" fontWeight="700">
-                    • Socrates
+                  <circle cx="150" cy="146" r="8" fill="#f0b444" />
+                  <text x="150" y="172" textAnchor="middle" fill="#f0b444" fontSize="12" fontWeight="700">
+                    Socrates
                   </text>
                 </g>
               )}
@@ -347,31 +347,31 @@ export const LogicLesson: React.FC<LogicLessonProps> = ({
               {activeSyl === 'misha' && (
                 <g>
                   <circle
-                    cx="140"
-                    cy="115"
-                    r="96"
+                    cx="150"
+                    cy="122"
+                    r="102"
                     fill="rgba(240, 180, 68, 0.08)"
                     stroke="#f0b444"
                     strokeWidth="2"
                     strokeDasharray="6 4"
                   />
-                  <text x="140" y="37" textAnchor="middle" fill="#f0b444" fontSize="11.5" fontWeight="700">
-                    “Reptiles” (False premise!)
+                  <text x="150" y="42" textAnchor="middle" fill="#f0b444" fontSize="11.5" fontWeight="700">
+                    “Reptiles” (False premise)
                   </text>
                   <circle
-                    cx="140"
-                    cy="128"
-                    r="58"
+                    cx="150"
+                    cy="136"
+                    r="62"
                     fill="rgba(96, 165, 250, 0.14)"
                     stroke="#60a5fa"
                     strokeWidth="2"
                   />
-                  <text x="140" y="90" textAnchor="middle" fill="#60a5fa" fontSize="12" fontWeight="700">
+                  <text x="150" y="96" textAnchor="middle" fill="#60a5fa" fontSize="12" fontWeight="700">
                     All Cats
                   </text>
-                  <circle cx="140" cy="142" r="9" fill="#f0b444" />
-                  <text x="140" y="168" textAnchor="middle" fill="#f0b444" fontSize="12" fontWeight="700">
-                    • Misha
+                  <circle cx="150" cy="146" r="8" fill="#f0b444" />
+                  <text x="150" y="172" textAnchor="middle" fill="#f0b444" fontSize="12" fontWeight="700">
+                    Misha
                   </text>
                 </g>
               )}
@@ -379,40 +379,40 @@ export const LogicLesson: React.FC<LogicLessonProps> = ({
               {activeSyl === 'tulips' && (
                 <g>
                   <circle
-                    cx="140"
-                    cy="115"
-                    r="96"
+                    cx="150"
+                    cy="122"
+                    r="102"
                     fill="rgba(96, 165, 250, 0.08)"
                     stroke="#60a5fa"
                     strokeWidth="2"
                   />
-                  <text x="140" y="38" textAnchor="middle" fill="#60a5fa" fontSize="12" fontWeight="700">
+                  <text x="150" y="44" textAnchor="middle" fill="#60a5fa" fontSize="12" fontWeight="700">
                     All Flowers
                   </text>
                   <circle
-                    cx="94"
-                    cy="125"
+                    cx="102"
+                    cy="126"
                     r="38"
-                    fill="rgba(240, 100, 118, 0.16)"
-                    stroke="#f06476"
+                    fill="rgba(251, 106, 86, 0.15)"
+                    stroke="#fb6a56"
                     strokeWidth="2"
                   />
-                  <text x="94" y="129" textAnchor="middle" fill="#f06476" fontSize="11.5" fontWeight="700">
+                  <text x="102" y="130" textAnchor="middle" fill="#fb6a56" fontSize="12" fontWeight="700">
                     Roses
                   </text>
                   <circle
-                    cx="186"
-                    cy="125"
+                    cx="198"
+                    cy="126"
                     r="38"
-                    fill="rgba(240, 180, 68, 0.16)"
+                    fill="rgba(240, 180, 68, 0.15)"
                     stroke="#f0b444"
                     strokeWidth="2"
                   />
-                  <text x="186" y="129" textAnchor="middle" fill="#f0b444" fontSize="11.5" fontWeight="700">
+                  <text x="198" y="130" textAnchor="middle" fill="#f0b444" fontSize="12" fontWeight="700">
                     Tulips
                   </text>
-                  <text x="140" y="190" textAnchor="middle" fill="#f06476" fontSize="11" fontWeight="700">
-                    No required overlap! ✗
+                  <text x="150" y="190" textAnchor="middle" fill="#fb6a56" fontSize="11" fontWeight="700">
+                    No overlap!
                   </text>
                 </g>
               )}

@@ -354,28 +354,32 @@ export const BeginnersGuide: React.FC<BeginnersGuideProps> = ({
                     <circle
                       cx="90"
                       cy="38"
-                      r="26"
+                      r="30"
                       fill="none"
                       stroke="currentColor"
-                      className="text-vermilion/50"
-                      strokeWidth="2"
+                      className="text-gold/50"
+                      strokeWidth="1.5"
                       strokeDasharray="4 3"
                     />
+                    <rect
+                      x="54"
+                      y="22"
+                      width="44"
+                      height="32"
+                      rx="6"
+                      fill="none"
+                      stroke="currentColor"
+                      className="text-cobalt/70"
+                      strokeWidth="1.6"
+                    />
+                    <circle cx="110" cy="38" r="8" className="fill-vermilion/20 stroke-vermilion" strokeWidth="1.6" />
                     <text
-                      x="90"
-                      y="34"
+                      x="110"
+                      y="41.5"
                       textAnchor="middle"
-                      className="fill-ink font-mono text-[9px] font-bold"
+                      className="fill-vermilion font-mono text-[9.5px] font-bold"
                     >
-                      G: “I have no
-                    </text>
-                    <text
-                      x="90"
-                      y="46"
-                      textAnchor="middle"
-                      className="fill-ink font-mono text-[9px] font-bold"
-                    >
-                      proof here”
+                      G
                     </text>
                   </svg>
                   <p className="text-xs leading-relaxed text-body">
@@ -444,65 +448,39 @@ export const BeginnersGuide: React.FC<BeginnersGuideProps> = ({
                 </div>
               </div>
 
-              {/* 2D Golden Braid Convergence Diagram */}
-              <div className="rounded-2xl border border-rule bg-card p-4 sm:p-5">
-                <div className="mb-2 text-center font-mono text-[10.5px] font-bold uppercase tracking-wider text-whisper">
+              {/* Responsive Golden Braid Convergence Flow (Zero cramped SVG text!) */}
+              <div className="rounded-2xl border border-rule bg-card p-5 space-y-3">
+                <div className="text-center font-mono text-[10.5px] font-bold uppercase tracking-wider text-whisper">
                   How the Eternal Golden Braid Connects Them
                 </div>
-                <svg viewBox="0 0 680 118" className="w-full h-auto max-h-[120px]">
-                  <path
-                    d="M 110 22 C 230 22, 260 59, 340 59 C 420 59, 450 59, 510 59"
-                    fill="none"
-                    stroke="#ff5c42"
-                    strokeWidth="2.5"
-                    strokeOpacity="0.85"
-                  />
-                  <path
-                    d="M 110 59 L 510 59"
-                    fill="none"
-                    stroke="#34d3a8"
-                    strokeWidth="2.5"
-                    strokeOpacity="0.85"
-                  />
-                  <path
-                    d="M 110 96 C 230 96, 260 59, 340 59 C 420 59, 450 59, 510 59"
-                    fill="none"
-                    stroke="#5c94ff"
-                    strokeWidth="2.5"
-                    strokeOpacity="0.85"
-                  />
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-11 items-center">
+                  <div className="md:col-span-4 grid grid-cols-3 md:grid-cols-1 gap-2">
+                    <div className="rounded-xl border border-vermilion/40 bg-vermilion/10 px-3 py-2 text-center font-sans text-xs font-bold text-vermilion">
+                      Gödel · Logic
+                    </div>
+                    <div className="rounded-xl border border-sage/40 bg-sage/10 px-3 py-2 text-center font-sans text-xs font-bold text-sage">
+                      Escher · Art
+                    </div>
+                    <div className="rounded-xl border border-cobalt/40 bg-cobalt/10 px-3 py-2 text-center font-sans text-xs font-bold text-cobalt">
+                      Bach · Music
+                    </div>
+                  </div>
 
-                  {/* Left Nodes */}
-                  <rect x="10" y="9" width="106" height="26" rx="13" fill="rgba(255,92,66,0.16)" stroke="#ff5c42" />
-                  <text x="63" y="26" textAnchor="middle" fill="#ff5c42" fontSize="11" fontWeight="700">
-                    Gödel · Logic
-                  </text>
+                  <div className="md:col-span-3 flex items-center justify-center">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-gold bg-gold/15 font-display text-2xl font-bold text-gold">
+                      ∞
+                    </div>
+                  </div>
 
-                  <rect x="10" y="46" width="106" height="26" rx="13" fill="rgba(52,211,168,0.16)" stroke="#34d3a8" />
-                  <text x="63" y="63" textAnchor="middle" fill="#34d3a8" fontSize="11" fontWeight="700">
-                    Escher · Art
-                  </text>
-
-                  <rect x="10" y="83" width="106" height="26" rx="13" fill="rgba(92,148,255,0.16)" stroke="#5c94ff" />
-                  <text x="63" y="100" textAnchor="middle" fill="#5c94ff" fontSize="11" fontWeight="700">
-                    Bach · Music
-                  </text>
-
-                  {/* Convergence Knot */}
-                  <circle cx="340" cy="59" r="16" fill="rgba(240,180,68,0.22)" stroke="#f0b444" strokeWidth="2.5" />
-                  <text x="340" y="64" textAnchor="middle" fill="#f0b444" fontSize="15" fontWeight="700">
-                    ∞
-                  </text>
-
-                  {/* Right Destination Pill */}
-                  <rect x="505" y="34" width="165" height="50" rx="14" fill="rgba(240,180,68,0.16)" stroke="#f0b444" strokeWidth="2" />
-                  <text x="587" y="55" textAnchor="middle" fill="#f0b444" fontSize="11.5" fontWeight="700">
-                    STRANGE LOOPS
-                  </text>
-                  <text x="587" y="72" textAnchor="middle" fill="currentColor" className="fill-body" fontSize="10">
-                    Self-Reference &amp; Mind
-                  </text>
-                </svg>
+                  <div className="md:col-span-4 rounded-2xl border-2 border-gold/55 bg-gold/10 px-4 py-3.5 text-center">
+                    <div className="font-mono text-xs font-bold uppercase tracking-wider text-gold">
+                      Strange Loops
+                    </div>
+                    <div className="mt-1 text-xs font-medium text-ink">
+                      Self-Reference, Emergence &amp; Mind
+                    </div>
+                  </div>
+                </div>
               </div>
             </section>
 
@@ -595,70 +573,31 @@ export const BeginnersGuide: React.FC<BeginnersGuideProps> = ({
                     </p>
                   </div>
 
-                  {/* 2D Oscillating Paradox Loop SVG */}
-                  <div className="md:col-span-4 flex justify-center rounded-xl border border-rule bg-paper/75 p-3">
-                    <svg viewBox="0 0 200 104" className="w-full max-w-[195px] h-auto">
-                      <rect
-                        x="10"
-                        y="34"
-                        width="64"
-                        height="34"
-                        rx="10"
-                        fill={paradoxTrue ? 'rgba(52,211,168,0.22)' : 'rgba(148,163,184,0.12)'}
-                        stroke={paradoxTrue ? '#34d3a8' : '#64748b'}
-                        strokeWidth="2"
-                      />
-                      <text
-                        x="42"
-                        y="55"
-                        textAnchor="middle"
-                        fill={paradoxTrue ? '#34d3a8' : '#94a3b8'}
-                        fontSize="11"
-                        fontWeight="700"
+                  {/* Clean HTML Paradox Flip Diagram (Zero text overlap!) */}
+                  <div className="md:col-span-4 rounded-xl border border-rule bg-paper/75 p-3.5 space-y-2.5">
+                    <div className="grid grid-cols-2 gap-2">
+                      <div
+                        className={`rounded-xl border py-2.5 text-center font-mono text-xs font-bold transition ${
+                          paradoxTrue
+                            ? 'border-sage bg-sage/18 text-sage'
+                            : 'border-rule bg-card text-whisper opacity-50'
+                        }`}
                       >
                         TRUE
-                      </text>
-
-                      <rect
-                        x="126"
-                        y="34"
-                        width="64"
-                        height="34"
-                        rx="10"
-                        fill={!paradoxTrue ? 'rgba(255,92,66,0.22)' : 'rgba(148,163,184,0.12)'}
-                        stroke={!paradoxTrue ? '#ff5c42' : '#64748b'}
-                        strokeWidth="2"
-                      />
-                      <text
-                        x="158"
-                        y="55"
-                        textAnchor="middle"
-                        fill={!paradoxTrue ? '#ff5c42' : '#94a3b8'}
-                        fontSize="11"
-                        fontWeight="700"
+                      </div>
+                      <div
+                        className={`rounded-xl border py-2.5 text-center font-mono text-xs font-bold transition ${
+                          !paradoxTrue
+                            ? 'border-vermilion bg-vermilion/18 text-vermilion'
+                            : 'border-rule bg-card text-whisper opacity-50'
+                        }`}
                       >
                         FALSE
-                      </text>
-
-                      <path
-                        d="M 48 32 Q 100 4, 152 32"
-                        fill="none"
-                        stroke="#ff5c42"
-                        strokeWidth="2"
-                      />
-                      <text x="100" y="16" textAnchor="middle" fill="#ff5c42" fontSize="9.5" fontWeight="700">
-                        forces →
-                      </text>
-                      <path
-                        d="M 152 70 Q 100 98, 48 70"
-                        fill="none"
-                        stroke="#34d3a8"
-                        strokeWidth="2"
-                      />
-                      <text x="100" y="96" textAnchor="middle" fill="#34d3a8" fontSize="9.5" fontWeight="700">
-                        ← forces
-                      </text>
-                    </svg>
+                      </div>
+                    </div>
+                    <div className="rounded-lg border border-rule bg-card px-2.5 py-1.5 text-center font-mono text-[10.5px] font-semibold text-ink">
+                      {paradoxTrue ? 'TRUE → forces FALSE ↺' : 'FALSE → forces TRUE ↺'}
+                    </div>
                   </div>
                 </div>
 
@@ -795,38 +734,20 @@ export const BeginnersGuide: React.FC<BeginnersGuideProps> = ({
                     </p>
                   </div>
 
-                  {/* 2D Strange Loop Ring Diagram */}
-                  <div className="md:col-span-5 flex justify-center rounded-xl border border-gold/30 bg-card/85 p-3">
-                    <svg viewBox="0 0 220 120" className="w-full max-w-[215px] h-auto">
-                      <ellipse
-                        cx="110"
-                        cy="60"
-                        rx="76"
-                        ry="42"
-                        fill="none"
-                        stroke="#f0b444"
-                        strokeWidth="2.2"
-                        strokeDasharray="6 4"
-                      />
-                      <rect x="74" y="8" width="72" height="22" rx="11" fill="rgba(240,180,68,0.22)" stroke="#f0b444" />
-                      <text x="110" y="22" textAnchor="middle" fill="#f0b444" fontSize="10" fontWeight="700">
-                        Self (“I”)
-                      </text>
-
-                      <rect x="132" y="49" width="80" height="22" rx="11" fill="rgba(92,148,255,0.18)" stroke="#5c94ff" />
-                      <text x="172" y="63" textAnchor="middle" fill="#5c94ff" fontSize="9.5" fontWeight="700">
-                        Thinks of Tree
-                      </text>
-
-                      <rect x="58" y="90" width="104" height="22" rx="11" fill="rgba(52,211,168,0.18)" stroke="#34d3a8" />
-                      <text x="110" y="104" textAnchor="middle" fill="#34d3a8" fontSize="9.5" fontWeight="700">
-                        Reflects on Thought
-                      </text>
-
-                      <text x="20" y="64" textAnchor="middle" fill="#f0b444" fontSize="14" fontWeight="700">
-                        ↺
-                      </text>
-                    </svg>
+                  {/* Clean HTML Strange Loop Cycle Diagram (Zero overlapping SVG text!) */}
+                  <div className="md:col-span-5 rounded-xl border border-gold/30 bg-card/90 p-3.5 space-y-2">
+                    <div className="flex items-center justify-between gap-2 rounded-lg border border-gold/45 bg-gold/12 px-3 py-1.5 text-xs font-bold text-gold">
+                      <span>1. Self (“I”)</span>
+                      <span className="font-mono text-[10px]">Origin</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2 rounded-lg border border-cobalt/40 bg-cobalt/10 px-3 py-1.5 text-xs font-semibold text-cobalt">
+                      <span>2. Thinks of a tree</span>
+                      <span className="font-mono text-[10px]">↓ Level +1</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2 rounded-lg border border-sage/40 bg-sage/10 px-3 py-1.5 text-xs font-semibold text-sage">
+                      <span>3. Reflects on that thought</span>
+                      <span className="font-mono text-[10px]">↺ Back to “I”</span>
+                    </div>
                   </div>
                 </div>
               </div>

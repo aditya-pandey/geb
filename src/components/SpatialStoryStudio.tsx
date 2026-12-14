@@ -110,24 +110,24 @@ export const SpatialStoryStudio: React.FC<SpatialStoryStudioProps> = ({
 
   return (
     <div className="flex flex-1 flex-col lg:min-h-0 lg:flex-row lg:overflow-hidden">
-      {/* ================= LEFT / MAIN: 3D STAGE + TACTILE INSTRUMENT DOCK ================= */}
-      <div className="relative flex flex-col lg:flex-1 lg:min-h-0 lg:w-[63%]">
-        {/* Floating minimal top-left Act Badge + Quick Roman Switcher (Visible on both Mobile & Desktop!) */}
-        <div className="pointer-events-none absolute left-3 top-3 z-10 flex items-center gap-1.5 max-w-[calc(100%-24px)] sm:left-4 sm:top-4 sm:gap-2 sm:max-w-[66%]">
+      {/* ================= LEFT / MAIN: DOCKED STAGE NAV + VISUAL STAGE + CONTROL DOCK ================= */}
+      <div className="flex flex-col lg:flex-1 lg:min-h-0 lg:w-[63%]">
+        {/* Clean Docked Top Strip (Never floats on top of diagrams!) */}
+        <div className="shrink-0 flex items-center justify-between gap-2 border-b border-rule bg-cream/85 px-3 py-2 sm:px-4">
           <button
             onClick={onBackToCover}
-            className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-rule-strong bg-card/90 px-2.5 py-1.5 font-sans text-[11px] font-semibold text-ink backdrop-blur-md hover:border-gold transition shrink-0"
+            className="inline-flex items-center gap-1 rounded-full border border-rule-strong bg-card px-2.5 py-1 font-sans text-[11px] font-semibold text-ink hover:border-gold transition shrink-0"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Gallery</span>
           </button>
 
-          <div className="pointer-events-auto flex items-center gap-0.5 rounded-full border border-rule-strong bg-card/90 p-0.5 backdrop-blur-md overflow-x-auto max-w-full">
+          <div className="flex items-center gap-0.5 rounded-full border border-rule-strong bg-card p-0.5 overflow-x-auto max-w-full">
             {ALL_ACTS.map((a, idx) => (
               <button
                 key={a.id}
                 onClick={() => onSelectAct(a.id)}
-                className={`rounded-full px-2 py-1 font-mono text-[10px] font-bold transition shrink-0 ${
+                className={`rounded-full px-2.5 py-1 font-mono text-[10.5px] font-bold transition shrink-0 ${
                   a.id === act.id ? 'bg-gold text-stone-950' : 'text-whisper hover:text-ink'
                 }`}
                 title={`Act ${ROMAN[idx]}: ${a.title}`}
@@ -139,7 +139,7 @@ export const SpatialStoryStudio: React.FC<SpatialStoryStudioProps> = ({
         </div>
 
         {/* Live Interactive 2D/2.5D Explorable Stage */}
-        <div className="relative min-h-[340px] sm:min-h-[390px] lg:h-auto lg:flex-1 lg:min-h-[300px]">
+        <div className="relative lg:flex-1 lg:min-h-0 lg:overflow-y-auto">
           <InteractiveExplorableStage
             worldKey={act.toyId}
             interactiveState={state}

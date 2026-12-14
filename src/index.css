@@ -61,18 +61,20 @@ body,
 }
 
 .gallery-stage-bg {
-  background:
-    radial-gradient(ellipse 72% 60% at 50% 45%, rgba(196, 127, 18, 0.08), transparent 72%),
-    radial-gradient(ellipse 55% 45% at 85% 20%, rgba(37, 99, 235, 0.06), transparent 65%),
-    linear-gradient(180deg, #f8f6f1 0%, #ece8df 100%);
+  background-color: #f4f1ea;
+  background-image:
+    radial-gradient(rgba(17, 19, 24, 0.08) 1px, transparent 1px),
+    radial-gradient(ellipse 72% 60% at 50% 42%, rgba(196, 127, 18, 0.07), transparent 72%);
+  background-size: 20px 20px, 100% 100%;
 }
 
 .dark .gallery-stage-bg {
-  background:
-    radial-gradient(ellipse 72% 62% at 50% 44%, rgba(240, 180, 68, 0.10), transparent 70%),
-    radial-gradient(ellipse 58% 48% at 80% 18%, rgba(96, 154, 255, 0.08), transparent 65%),
-    radial-gradient(ellipse 50% 45% at 20% 82%, rgba(52, 211, 168, 0.06), transparent 65%),
-    linear-gradient(180deg, #0e1119 0%, #080a0f 100%);
+  background-color: #0b0e16;
+  background-image:
+    radial-gradient(rgba(245, 246, 250, 0.065) 1px, transparent 1px),
+    radial-gradient(ellipse 72% 62% at 50% 44%, rgba(240, 180, 68, 0.08), transparent 70%),
+    radial-gradient(ellipse 52% 45% at 82% 16%, rgba(96, 154, 255, 0.06), transparent 65%);
+  background-size: 20px 20px, 100% 100%, 100% 100%;
 }
 
 /* Crisp Retina CSS2D 3D Museum Annotations */

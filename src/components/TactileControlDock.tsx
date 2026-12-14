@@ -25,12 +25,6 @@ interface TactileControlDockProps {
   onPatchState: (patch: Partial<GEBInteractiveState>) => void;
 }
 
-const HILLARY_QUOTES = [
-  '“Mindless ants up close — a Bach-loving mind when you zoom out!”',
-  '“My thoughts steer my ants while my ants create my thoughts!”',
-  '“Not a single ant knows English, yet here we are chatting!”',
-];
-
 export const TactileControlDock: React.FC<TactileControlDockProps> = ({
   toyId,
   state,
@@ -547,9 +541,8 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
     );
   }
 
-  /* ---------------- ACT 7: 3D ANT MOUND & GOLDEN MÖBIUS ---------------- */
+  /* ---------------- ACT 7: ANT COLONY & MÖBIUS STRIP ---------------- */
   if (toyId === 'ant-colony-loop') {
-    const quoteIdx = state.antZoom < 35 ? 0 : state.antZoom < 70 ? 1 : 2;
     return (
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1.5">
@@ -579,9 +572,6 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
               className="min-w-0 flex-1 accent-emerald-400"
             />
             <span className="font-mono text-[10px] text-sage shrink-0">Macro Mind</span>
-            <span className="hidden xl:inline truncate max-w-[200px] text-[11px] italic text-body">
-              {HILLARY_QUOTES[quoteIdx]}
-            </span>
           </div>
         ) : (
           <span className="font-mono text-[11px] text-body">

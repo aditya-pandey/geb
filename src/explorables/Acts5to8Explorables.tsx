@@ -1,5 +1,17 @@
 import React, { useEffect, useRef } from 'react';
+import {
+  AlertTriangle,
+  Binary,
+  Copy,
+  Cpu,
+  Eye,
+  Infinity as InfinityIcon,
+  Lock,
+  ShieldCheck,
+  Timer,
+} from 'lucide-react';
 import { GEBInteractiveState } from '../types/interactive';
+import { StageShell, getDiagramTheme } from './DiagramPrimitives';
 
 interface ActExplorableProps {
   state: GEBInteractiveState;
@@ -32,59 +44,71 @@ export const Act5GodelEncoderExplorable: React.FC<ActExplorableProps> = ({ state
   const fullNumber = encoded.map((e) => e.code).join('');
 
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-3 pt-14 sm:p-5 sm:pt-14 select-none">
-      {/* Level Banner */}
-      <div
-        className={`rounded-full border px-3.5 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider transition ${
-          state.twoLevelFlip
-            ? 'border-gold bg-gold/18 text-gold'
-            : 'border-cobalt/45 bg-cobalt/12 text-cobalt'
-        }`}
-      >
-        {state.twoLevelFlip
-          ? '👁️ LEVEL 2 VIEW: Secret Formula Talking About Proofs!'
-          : '🔢 LEVEL 1 VIEW: Just Ordinary Arithmetic Symbols → Giant Number'}
-      </div>
+    <StageShell
+      eyebrow="Act V · Gödel Numbering Cipher"
+      badge={
+        <span
+          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-bold ${
+            state.twoLevelFlip
+              ? 'border-gold bg-gold/15 text-gold'
+              : 'border-cobalt/45 bg-cobalt/12 text-cobalt'
+          }`}
+        >
+          {state.twoLevelFlip ? <Eye className="h-3 w-3" /> : <Binary className="h-3 w-3" />}
+          <span>{state.twoLevelFlip ? 'Level 2 · Formula Space' : 'Level 1 · Raw Arithmetic'}</span>
+        </span>
+      }
+      footer={
+        state.twoLevelFlip ? (
+          <span>
+            Because every proof is now an ordinary number, arithmetic can inspect its{' '}
+            <strong className="text-gold">own proofs</strong>—unlocking mathematical self-reference!
+          </span>
+        ) : (
+          <span>
+            To an ordinary calculator this is just one huge integer. Click{' '}
+            <strong className="text-ink">Flip Two-Level View</strong> below to reveal its secret meaning.
+          </span>
+        )
+      }
+    >
+      <div className="flex w-full max-w-[620px] flex-col items-center gap-4">
+        {/* Concrete Cipher Columns */}
+        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+          {encoded.map((item, idx) => (
+            <div
+              key={`${idx}-${item.ch}`}
+              className="flex flex-col items-center gap-1 rounded-xl border border-rule bg-card/85 p-2 min-w-[54px]"
+            >
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-cobalt/55 bg-cobalt/12 font-mono text-base font-extrabold text-cobalt">
+                {item.ch}
+              </div>
+              <span className="font-mono text-[10px] text-gold font-bold">↓</span>
+              <div className="rounded-md border border-gold/45 bg-gold/12 px-1.5 py-0.5 font-mono text-[11px] font-bold text-gold">
+                {item.code}
+              </div>
+              <span className="font-sans text-[9.5px] text-whisper whitespace-nowrap">
+                {item.meaning}
+              </span>
+            </div>
+          ))}
+        </div>
 
-      {/* Concrete Cipher Columns: Symbol -> Codebook -> Spy Digits */}
-      <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 max-w-[620px]">
-        {encoded.map((item, idx) => (
-          <div key={`${idx}-${item.ch}`} className="flex flex-col items-center gap-1">
-            {/* Top Symbol Tile */}
-            <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border-2 border-cobalt/60 bg-cobalt/15 font-mono text-base sm:text-lg font-extrabold text-cobalt">
-              {item.ch}
-            </div>
-            <span className="font-mono text-[10px] text-gold font-bold">↓</span>
-            {/* Spy Code Block */}
-            <div className="rounded-lg border border-gold/55 bg-gold/14 px-2 py-1 font-mono text-xs font-extrabold text-gold">
-              {item.code}
-            </div>
-            <span className="font-sans text-[9.5px] text-whisper">{item.meaning}</span>
+        {/* Assembled Gödel Number */}
+        <div
+          className={`w-full rounded-2xl border p-3.5 text-center space-y-1 transition ${
+            state.twoLevelFlip ? 'border-gold bg-gold/10' : 'border-rule bg-card/90'
+          }`}
+        >
+          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-whisper">
+            Assembled Gödel Spy Number
           </div>
-        ))}
-      </div>
-
-      {/* Assembled Giant Gödel Spy Number Readout */}
-      <div
-        className={`w-full max-w-[580px] rounded-2xl border p-3.5 text-center space-y-1.5 transition ${
-          state.twoLevelFlip
-            ? 'border-gold bg-gold/10'
-            : 'border-rule bg-card/85'
-        }`}
-      >
-        <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-whisper">
-          Assembled Gödel Spy Number
+          <div className="font-mono text-sm sm:text-base font-extrabold tracking-widest text-ink break-all">
+            {fullNumber}
+          </div>
         </div>
-        <div className="font-mono text-sm sm:text-base font-extrabold tracking-widest text-ink break-all">
-          {fullNumber}
-        </div>
-        <p className="text-xs text-body">
-          {state.twoLevelFlip
-            ? 'Because every proof is now a plain number, arithmetic can inspect its OWN proofs—unlocking self-reference!'
-            : 'To a calculator this is just one giant integer. Flip “Two-Level Vision” below to decode its secret meaning!'}
-        </p>
       </div>
-    </div>
+    </StageShell>
   );
 };
 
@@ -92,208 +116,230 @@ export const Act5GodelEncoderExplorable: React.FC<ActExplorableProps> = ({ state
    ACT VI: DNA RIBOSOME QUINE FACTORY + GÖDEL'S UNPATCHABLE AXIOM FORTRESS
    ============================================================================ */
 const DNA_PAIRS = [
-  { top: 'A', bot: 'T', c1: '#5c94ff', c2: '#34d3a8' },
-  { top: 'C', bot: 'G', c1: '#f0b444', c2: '#ff5c42' },
-  { top: 'G', bot: 'C', c1: '#ff5c42', c2: '#f0b444' },
-  { top: 'T', bot: 'A', c1: '#34d3a8', c2: '#5c94ff' },
-  { top: 'A', bot: 'T', c1: '#5c94ff', c2: '#34d3a8' },
-  { top: 'G', bot: 'C', c1: '#ff5c42', c2: '#f0b444' },
+  { top: 'A', bot: 'T', c1: '#609aff', c2: '#34d3a8' },
+  { top: 'C', bot: 'G', c1: '#f0b444', c2: '#fb6a56' },
+  { top: 'G', bot: 'C', c1: '#fb6a56', c2: '#f0b444' },
+  { top: 'T', bot: 'A', c1: '#34d3a8', c2: '#609aff' },
+  { top: 'A', bot: 'T', c1: '#609aff', c2: '#34d3a8' },
+  { top: 'G', bot: 'C', c1: '#fb6a56', c2: '#f0b444' },
 ];
 
 export const Act6DnaIncompletenessExplorable: React.FC<ActExplorableProps> = ({ state, isDark }) => {
-  const ink = isDark ? '#f4f2ec' : '#18181b';
-  const muted = isDark ? '#9ca3af' : '#52525b';
-  const cardBg = isDark ? '#141824' : '#ffffff';
+  const t = getDiagramTheme(isDark);
 
   if (state.act6Mode === 'spheres') {
     const patches = state.patchCount;
     const isContra = state.incompState === 'contradiction';
-    const isUnprov = state.incompState === 'unprovable' || state.incompState === 'patched';
 
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center p-3 pt-14 sm:p-4 sm:pt-14 select-none">
-        <svg viewBox="0 0 540 245" className="w-full max-w-[540px] h-auto">
-          {/* Outer Infinite Sea of Mathematical Truth */}
-          <rect
-            x="16"
-            y="14"
-            width="508"
-            height="218"
-            rx="22"
-            fill={isDark ? 'rgba(240,180,68,0.06)' : 'rgba(240,180,68,0.09)'}
-            stroke="#f0b444"
-            strokeWidth="1.8"
-            strokeDasharray="6 4"
-          />
-          <text x="270" y="34" textAnchor="middle" fill="#f0b444" fontSize="10.5" fontFamily="monospace" fontWeight="700">
-            ALL MATHEMATICAL TRUTHS (INFINITE)
-          </text>
+      <StageShell
+        eyebrow="Act VI · Gödel’s Unpatchable Fortress"
+        badge={
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-bold ${
+              isContra
+                ? 'border-vermilion bg-vermilion/15 text-vermilion'
+                : 'border-sage/50 bg-sage/12 text-sage'
+            }`}
+          >
+            {isContra ? <AlertTriangle className="h-3 w-3" /> : <ShieldCheck className="h-3 w-3" />}
+            <span>{isContra ? 'Consistency Broken' : `TNT v${patches + 1} · Consistent`}</span>
+          </span>
+        }
+        footer={
+          isContra ? (
+            <span className="text-vermilion font-medium">
+              Forcing G to be provable makes TNT prove a lie (1 = 0) — the entire fortress collapses!
+            </span>
+          ) : patches > 0 ? (
+            <span>
+              You added <strong className="text-sage">G{patches}</strong> as a new axiom—and Gödel
+              immediately constructs a brand-new unprovable truth{' '}
+              <strong className="text-gold">G{patches + 1}</strong> outside the new wall!
+            </span>
+          ) : (
+            <span>
+              Try proving G, leaving G outside, or patching TNT with new axioms below.
+            </span>
+          )
+        }
+      >
+        {/* Clean HTML Containment Universe (Zero wall collision at any patch count!) */}
+        <div className="w-full max-w-[600px] rounded-2xl border-2 border-dashed border-gold/50 bg-gold/6 p-3.5 sm:p-4 space-y-3">
+          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-gold">
+            All Mathematical Truths (Infinite)
+          </div>
 
-          {/* Concentric Patched Fortress Walls! */}
-          {Array.from({ length: Math.min(patches, 3) }).map((_, i) => {
-            const grow = (i + 1) * 20;
-            return (
-              <rect
-                key={i}
-                x={124 - grow}
-                y={84 - grow * 0.45}
-                width={174 + grow * 2}
-                height={102 + grow * 0.9}
-                rx="18"
-                fill="none"
-                stroke="#34d3a8"
-                strokeWidth="2"
-                strokeDasharray="4 3"
-                opacity={0.75}
-              />
-            );
-          })}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 items-stretch">
+            {/* Left: Nested Patched Axiom Walls */}
+            <div className="sm:col-span-7 flex flex-col justify-center">
+              <div
+                className={`rounded-2xl border-2 p-3 transition-all ${
+                  patches >= 2 ? 'border-sage/60 bg-sage/6' : 'border-transparent p-0'
+                }`}
+              >
+                <div
+                  className={`rounded-xl border-2 p-3 transition-all ${
+                    patches >= 1 ? 'border-sage/50 bg-sage/8' : 'border-transparent p-0'
+                  }`}
+                >
+                  <div
+                    className={`rounded-xl border-2 p-4 text-center space-y-1.5 ${
+                      isContra
+                        ? 'border-vermilion bg-vermilion/15'
+                        : 'border-cobalt/60 bg-card'
+                    }`}
+                  >
+                    <div
+                      className={`font-mono text-xs font-extrabold uppercase ${
+                        isContra ? 'text-vermilion' : 'text-cobalt'
+                      }`}
+                    >
+                      {isContra ? 'Contradiction!' : `Axiom Fortress v${patches + 1}`}
+                    </div>
+                    <div className="text-xs text-ink font-medium">
+                      {isContra
+                        ? 'System now proves false statements'
+                        : patches === 0
+                        ? 'Original TNT Axioms'
+                        : `Original TNT + ${patches} patched axiom${patches > 1 ? 's' : ''}`}
+                    </div>
+                    {patches > 0 && !isContra && (
+                      <div className="flex flex-wrap justify-center gap-1 pt-1">
+                        {Array.from({ length: patches }).map((_, i) => (
+                          <span
+                            key={i}
+                            className="rounded-md bg-sage/18 px-2 py-0.5 font-mono text-[10px] font-bold text-sage"
+                          >
+                            +G{i + 1}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
 
-          {/* Core Axiom Fortress */}
-          <rect
-            x="124"
-            y="84"
-            width="174"
-            height="102"
-            rx="16"
-            fill={isContra ? 'rgba(255,92,66,0.2)' : 'rgba(92,148,255,0.16)'}
-            stroke={isContra ? '#ff5c42' : '#5c94ff'}
-            strokeWidth="2.5"
-          />
-          <text x="211" y="114" textAnchor="middle" fill={isContra ? '#ff5c42' : '#5c94ff'} fontSize="12" fontWeight="800">
-            {isContra ? '💥 CONTRADICTION!' : `AXIOM FORTRESS v${patches + 1}`}
-          </text>
-          <text x="211" y="136" textAnchor="middle" fill={ink} fontSize="10.5" fontWeight="600">
-            {isContra
-              ? 'Proved a false statement!'
-              : patches === 0
-              ? 'Original TNT Axioms'
-              : `Patched with +${patches} new axiom${patches > 1 ? 's' : ''}`}
-          </text>
-          <text x="211" y="158" textAnchor="middle" fill={muted} fontSize="9.5">
-            {isContra ? 'Now proves 1 = 0 (broken!)' : 'Consistent · Never lies'}
-          </text>
-
-          {/* Always-Escaping New Gödel Star G_{patches+1} outside ALL walls! */}
-          <g>
-            <circle
-              cx="428"
-              cy="132"
-              r="34"
-              fill={isUnprov ? 'rgba(240,180,68,0.22)' : 'rgba(255,92,66,0.16)'}
-              stroke="#f0b444"
-              strokeWidth="2.5"
-            />
-            <text x="428" y="128" textAnchor="middle" fill="#f0b444" fontSize="16" fontWeight="800" fontFamily="monospace">
-              G{patches + 1}
-            </text>
-            <text x="428" y="144" textAnchor="middle" fill={ink} fontSize="9" fontWeight="700">
-              STILL OUTSIDE!
-            </text>
-          </g>
-
-          <text x="270" y="220" textAnchor="middle" fill={muted} fontSize="10">
-            {isContra
-              ? 'Forcing G inside broke consistency — the fortress collapses!'
-              : patches > 0
-              ? `You patched G${patches} inside—and Gödel instantly built a brand-new unprovable truth G${patches + 1}!`
-              : 'Try proving G, leaving G outside, or patching the fortress below!'}
-          </text>
-        </svg>
-      </div>
+            {/* Right: Always-Escaping New Gödel Truth G_{n+1} */}
+            <div className="sm:col-span-5 flex flex-col items-center justify-center rounded-2xl border-2 border-gold bg-card p-4 text-center space-y-2">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-gold bg-gold/18 font-mono text-lg font-extrabold text-gold">
+                G{patches + 1}
+              </div>
+              <div className="inline-flex items-center gap-1 rounded-full bg-vermilion/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-vermilion">
+                <Lock className="h-3 w-3" />
+                <span>STILL OUTSIDE</span>
+              </div>
+              <p className="text-[11.5px] leading-snug text-body">
+                True statement unreachable inside Fortress v{patches + 1}.
+              </p>
+            </div>
+          </div>
+        </div>
+      </StageShell>
     );
   }
 
-  // MODE: DNA RIBOSOME QUINE (EXACT SAME STRAND = CODE vs DATA!)
+  // MODE: DNA RIBOSOME QUINE (PURE VECTOR STRAND + CRISP HTML FACTORY CARD)
   const isCode = state.dnaMode === 'code';
 
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-3 pt-14 sm:p-4 sm:pt-14 select-none">
-      <svg viewBox="0 0 540 235" className="w-full max-w-[540px] h-auto">
-        <text x="270" y="18" textAnchor="middle" fill={isCode ? '#5c94ff' : '#34d3a8'} fontSize="11" fontFamily="monospace" fontWeight="800">
-          {isCode
-            ? '⚙️ MODE 1: DNA READ AS ACTIVE CODE (EXECUTED BY RIBOSOME)'
-            : '📋 MODE 2: SAME DNA READ AS PASSIVE DATA (COPIED VERBATIM)'}
-        </text>
+    <StageShell
+      eyebrow="Act VI · DNA & Quine Self-Reproduction"
+      badge={
+        <span
+          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-bold ${
+            isCode
+              ? 'border-cobalt/50 bg-cobalt/12 text-cobalt'
+              : 'border-sage/50 bg-sage/12 text-sage'
+          }`}
+        >
+          {isCode ? <Cpu className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+          <span>{isCode ? 'Active Code Mode' : 'Passive Data Mode'}</span>
+        </span>
+      }
+      footer={
+        <span>
+          <strong className="text-gold">The Quine Trick:</strong> Use the exact same string twice—once
+          executed as <strong className="text-cobalt">active code</strong>, once copied verbatim as{' '}
+          <strong className="text-sage">passive data</strong>.
+        </span>
+      }
+    >
+      <div className="grid w-full max-w-[620px] grid-cols-1 gap-3 sm:grid-cols-12 items-center">
+        {/* Left: Crisp Horizontal DNA Double-Strand Vector */}
+        <div className="sm:col-span-7 rounded-2xl border border-rule bg-card p-4">
+          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-whisper mb-2">
+            Single DNA Sequence (Unchanged)
+          </div>
+          <svg viewBox="0 0 320 96" className="w-full h-auto">
+            <line x1="14" y1="22" x2="306" y2="22" stroke={t.gold} strokeWidth="3" strokeLinecap="round" />
+            <line x1="14" y1="74" x2="306" y2="74" stroke={t.gold} strokeWidth="3" strokeLinecap="round" />
+            {DNA_PAIRS.map((p, i) => {
+              const x = 35 + i * 50;
+              return (
+                <g key={i}>
+                  <line x1={x} y1="22" x2={x} y2="74" stroke={p.c1} strokeWidth="2.5" />
+                  <circle cx={x} cy="22" r="11" fill={t.panel} stroke={p.c1} strokeWidth="2" />
+                  <text x={x} y="26" textAnchor="middle" fill={p.c1} fontSize="10.5" fontFamily="monospace" fontWeight="800">
+                    {p.top}
+                  </text>
+                  <circle cx={x} cy="74" r="11" fill={t.panel} stroke={p.c2} strokeWidth="2" />
+                  <text x={x} y="78" textAnchor="middle" fill={p.c2} fontSize="10.5" fontFamily="monospace" fontWeight="800">
+                    {p.bot}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
 
-        {/* Crisp Horizontal DNA Ladder */}
-        <line x1="48" y1="68" x2="310" y2="68" stroke="#f0b444" strokeWidth="3.5" strokeLinecap="round" />
-        <line x1="48" y1="128" x2="310" y2="128" stroke="#f0b444" strokeWidth="3.5" strokeLinecap="round" />
-        {DNA_PAIRS.map((p, i) => {
-          const x = 72 + i * 42;
-          return (
-            <g key={i}>
-              <line x1={x} y1="68" x2={x} y2="128" stroke={p.c1} strokeWidth="3" />
-              <circle cx={x} cy="68" r="11" fill={cardBg} stroke={p.c1} strokeWidth="2.2" />
-              <text x={x} y="72" textAnchor="middle" fill={p.c1} fontSize="10.5" fontFamily="monospace" fontWeight="800">
-                {p.top}
-              </text>
-              <circle cx={x} cy="128" r="11" fill={cardBg} stroke={p.c2} strokeWidth="2.2" />
-              <text x={x} y="132" textAnchor="middle" fill={p.c2} fontSize="10.5" fontFamily="monospace" fontWeight="800">
-                {p.bot}
-              </text>
-            </g>
-          );
-        })}
-
-        {/* Arrow into Factory */}
-        <line x1="322" y1="98" x2="358" y2="98" stroke="#f0b444" strokeWidth="3" />
-        <polygon points="356,91 370,98 356,105" fill="#f0b444" />
-
-        {/* Ribosome / Copier Output Box */}
-        <rect
-          x="376"
-          y="46"
-          width="144"
-          height="108"
-          rx="18"
-          fill={isCode ? 'rgba(92,148,255,0.14)' : 'rgba(52,211,168,0.14)'}
-          stroke={isCode ? '#5c94ff' : '#34d3a8'}
-          strokeWidth="2.2"
-        />
-        <text x="448" y="80" textAnchor="middle" fontSize="28">
-          {isCode ? '🧬' : '🖨️'}
-        </text>
-        <text x="448" y="106" textAnchor="middle" fill={ink} fontSize="12" fontWeight="800">
-          {isCode ? 'Builds Enzymes' : 'Copies DNA Tape'}
-        </text>
-        <text x="448" y="124" textAnchor="middle" fill={muted} fontSize="9.5">
-          {isCode ? '“Follow these steps!”' : '“Print these letters!”'}
-        </text>
-
-        {/* Bottom Quine Analogy Strip */}
-        <rect x="44" y="170" width="452" height="52" rx="14" fill={cardBg} stroke="rgba(240,180,68,0.4)" />
-        <text x="270" y="191" textAnchor="middle" fill="#f0b444" fontSize="10.5" fontWeight="800">
-          THE QUINE SECRET (SELF-REPRODUCTION = SELF-REFERENCE)
-        </text>
-        <text x="270" y="210" textAnchor="middle" fill={muted} fontSize="10">
-          Use the exact same string TWICE: once as passive quoted DATA, once as active CODE!
-        </text>
-      </svg>
-    </div>
+        {/* Right: Crisp HTML Output Card */}
+        <div
+          className={`sm:col-span-5 rounded-2xl border-2 p-4 space-y-2 text-center transition ${
+            isCode
+              ? 'border-cobalt/55 bg-cobalt/10'
+              : 'border-sage/55 bg-sage/10'
+          }`}
+        >
+          <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-card border border-rule">
+            {isCode ? (
+              <Cpu className="h-5 w-5 text-cobalt" />
+            ) : (
+              <Copy className="h-5 w-5 text-sage" />
+            )}
+          </div>
+          <div className="font-display text-base font-semibold text-ink">
+            {isCode ? 'Ribosome Builds Enzymes' : 'Polymerase Clones Tape'}
+          </div>
+          <p className="text-xs leading-relaxed text-body">
+            {isCode
+              ? 'Reads the strand as live program instructions to assemble working cell machinery.'
+              : 'Ignores what the symbols mean and duplicates the exact string verbatim.'}
+          </p>
+        </div>
+      </div>
+    </StageShell>
   );
 };
 
 /* ============================================================================
-   ACT VII: LIVE ANT COLONY ZOOM (ANTS → TEAMS → AUNT HILLARY) + MÖBIUS ANT
+   ACT VII: LIVE ANT COLONY ZOOM (CANVAS ANTS + CRISP HTML SPEECH OVERLAY) + MÖBIUS
    ============================================================================ */
 const HILLARY_LINES = [
-  '“Hello! I’m Aunt Hillary—and I love Bach!”',
-  '“None of my ants know English, yet together we chat!”',
-  '“Zoom in to see mindless ants; zoom out to meet my mind!”',
+  '“Hello! I’m Aunt Hillary—and I adore Bach’s fugues.”',
+  '“Not one of my ants knows English, yet together we chat!”',
+  '“Zoom in for mindless ants; zoom out to meet my mind.”',
 ];
 
 export const Act7AntColonyMobiusExplorable: React.FC<ActExplorableProps> = ({ state, isDark }) => {
+  const t = getDiagramTheme(isDark);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const zoomRef = useRef(state.antZoom);
-  const pulseRef = useRef(state.antPulseCount);
 
   useEffect(() => {
     zoomRef.current = state.antZoom;
   }, [state.antZoom]);
-  useEffect(() => {
-    pulseRef.current = state.antPulseCount;
-  }, [state.antPulseCount]);
 
   useEffect(() => {
     if (state.act7Mode !== 'ants') return;
@@ -303,65 +349,62 @@ export const Act7AntColonyMobiusExplorable: React.FC<ActExplorableProps> = ({ st
     if (!ctx) return;
 
     const W = 540;
-    const H = 240;
+    const H = 220;
     canvas.width = W;
     canvas.height = H;
 
     const ants = Array.from({ length: 48 }, (_, i) => ({
       x: (i * 37) % W,
-      y: 30 + ((i * 53) % (H - 60)),
+      y: 26 + ((i * 53) % (H - 52)),
       ang: (i * 1.1) % (Math.PI * 2),
       team: i % 4,
     }));
 
     const teamCenters = [
-      { x: 135, y: 120, color: '#5c94ff' },
-      { x: 240, y: 95, color: '#34d3a8' },
-      { x: 345, y: 135, color: '#f0b444' },
-      { x: 420, y: 100, color: '#ff5c42' },
+      { x: 120, y: 110, color: '#609aff' },
+      { x: 225, y: 85, color: '#34d3a8' },
+      { x: 330, y: 128, color: '#f0b444' },
+      { x: 430, y: 95, color: '#fb6a56' },
     ];
 
     let raf = 0;
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
-      const t = now * 0.001;
-      const z = zoomRef.current; // 0 (ants) .. 100 (Aunt Hillary)
+      const time = now * 0.001;
+      const z = zoomRef.current;
 
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = isDark ? '#111520' : '#faf7f2';
       ctx.fillRect(0, 0, W, H);
 
-      // Update & draw ants (scale down as you zoom out!)
-      const antScale = Math.max(0.45, 1.35 - z * 0.009);
-      const antAlpha = Math.max(0.25, 1 - z * 0.0065);
+      const antScale = Math.max(0.5, 1.32 - z * 0.0085);
+      const antAlpha = Math.max(0.28, 1 - z * 0.006);
 
       ants.forEach((a) => {
         const tc = teamCenters[a.team];
-        const pull = z > 30 ? 0.025 : 0.005;
+        const pull = z > 30 ? 0.024 : 0.005;
         const desired = Math.atan2(tc.y - a.y, tc.x - a.x);
         a.ang += Math.sin(desired - a.ang) * pull + (Math.random() - 0.5) * 0.16;
         a.x = (a.x + Math.cos(a.ang) * 1.45 + W) % W;
-        a.y = Math.max(22, Math.min(H - 22, a.y + Math.sin(a.ang) * 1.45));
+        a.y = Math.max(20, Math.min(H - 20, a.y + Math.sin(a.ang) * 1.45));
 
         ctx.save();
         ctx.translate(a.x, a.y);
         ctx.rotate(a.ang);
         ctx.globalAlpha = antAlpha;
         ctx.fillStyle = isDark ? '#f0b444' : '#78350f';
-        // 3-segment little ant body!
         ctx.beginPath();
-        ctx.ellipse(-4 * antScale, 0, 2.5 * antScale, 1.8 * antScale, 0, 0, Math.PI * 2);
-        ctx.ellipse(0, 0, 2 * antScale, 1.4 * antScale, 0, 0, Math.PI * 2);
-        ctx.ellipse(3.6 * antScale, 0, 1.8 * antScale, 1.5 * antScale, 0, 0, Math.PI * 2);
+        ctx.ellipse(-4 * antScale, 0, 2.4 * antScale, 1.7 * antScale, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, 1.9 * antScale, 1.4 * antScale, 0, 0, Math.PI * 2);
+        ctx.ellipse(3.5 * antScale, 0, 1.7 * antScale, 1.4 * antScale, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       });
 
-      // Mid-zoom (35..80): Show glowing Active Team Circles (like brain neurons!)
       if (z >= 30) {
-        const teamAlpha = Math.min(0.85, (z - 30) / 35) * (z > 85 ? 0.55 : 1);
+        const teamAlpha = Math.min(0.85, (z - 30) / 35) * (z > 82 ? 0.45 : 1);
         teamCenters.forEach((tc, idx) => {
-          const r = 34 + Math.sin(t * 2 + idx) * 4;
+          const r = 32 + Math.sin(time * 2 + idx) * 4;
           ctx.save();
           ctx.globalAlpha = teamAlpha;
           ctx.strokeStyle = tc.color;
@@ -373,44 +416,6 @@ export const Act7AntColonyMobiusExplorable: React.FC<ActExplorableProps> = ({ st
           ctx.restore();
         });
       }
-
-      // Macro-zoom (65..100): Emergent Aunt Hillary Glowing Thought Cloud!
-      if (z >= 62) {
-        const cloudAlpha = Math.min(1, (z - 62) / 28);
-        ctx.save();
-        ctx.globalAlpha = cloudAlpha;
-        const grad = ctx.createRadialGradient(270, 120, 18, 270, 120, 145);
-        grad.addColorStop(0, isDark ? 'rgba(240,180,68,0.28)' : 'rgba(240,180,68,0.34)');
-        grad.addColorStop(1, 'rgba(240,180,68,0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(270, 120, 145, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Friendly Emergent Thought Card
-        ctx.fillStyle = isDark ? 'rgba(20, 24, 36, 0.92)' : 'rgba(255, 255, 255, 0.94)';
-        ctx.strokeStyle = '#f0b444';
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.roundRect(104, 68, 332, 102, 18);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = '#f0b444';
-        ctx.font = 'bold 11px monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText('AUNT HILLARY · EMERGENT COLONY MIND', 270, 96);
-
-        ctx.fillStyle = isDark ? '#f4f2ec' : '#18181b';
-        ctx.font = 'bold 13.5px sans-serif';
-        const line = HILLARY_LINES[pulseRef.current % HILLARY_LINES.length];
-        ctx.fillText(line, 270, 126);
-
-        ctx.fillStyle = '#34d3a8';
-        ctx.font = '600 11px sans-serif';
-        ctx.fillText('Same ants underneath — brand-new mind on top!', 270, 152);
-        ctx.restore();
-      }
     };
 
     raf = requestAnimationFrame(tick);
@@ -418,71 +423,104 @@ export const Act7AntColonyMobiusExplorable: React.FC<ActExplorableProps> = ({ st
   }, [state.act7Mode, isDark]);
 
   if (state.act7Mode === 'mobius') {
-    const ink = isDark ? '#f4f2ec' : '#18181b';
-    const muted = isDark ? '#9ca3af' : '#52525b';
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center p-3 pt-14 select-none">
-        <svg viewBox="0 0 500 230" className="w-full max-w-[500px] h-auto">
-          <text x="250" y="20" textAnchor="middle" fill="#f0b444" fontSize="11" fontFamily="monospace" fontWeight="800">
-            THE MÖBIUS STRIP · TWO SIDES THAT ARE REALLY ONE!
-          </text>
-          {/* Twisted Golden Figure-8 Möbius Path */}
-          <path
-            d="M 110 115 C 110 55, 210 55, 250 115 C 290 175, 390 175, 390 115 C 390 55, 290 55, 250 115 C 210 175, 110 175, 110 115 Z"
-            fill="none"
-            stroke="#f0b444"
-            strokeWidth="22"
-            strokeOpacity="0.28"
-          />
-          <path
-            id="mobiusPath"
-            d="M 110 115 C 110 55, 210 55, 250 115 C 290 175, 390 175, 390 115 C 390 55, 290 55, 250 115 C 210 175, 110 175, 110 115 Z"
-            fill="none"
-            stroke="#f0b444"
-            strokeWidth="3.5"
-            strokeDasharray="8 5"
-          />
-          {/* Animated Little Ant Crawling Smoothly Around Both Sides! */}
-          <g>
-            <circle r="11" fill="#34d3a8" />
-            <text y="4" textAnchor="middle" fontSize="12">
-              🐜
-            </text>
-            <animateMotion
-              dur="6.5s"
-              repeatCount="indefinite"
-              path="M 110 115 C 110 55, 210 55, 250 115 C 290 175, 390 175, 390 115 C 390 55, 290 55, 250 115 C 210 175, 110 175, 110 115 Z"
+      <StageShell
+        eyebrow="Act VII · Möbius Strange Loop"
+        badge={
+          <span className="rounded-full border border-gold/45 bg-gold/12 px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-gold">
+            1 Continuous Surface
+          </span>
+        }
+        footer={
+          <span>
+            Walk straight ahead without ever crossing an edge—and the{' '}
+            <strong className="text-cobalt">bottom level (mindless ants)</strong> smoothly becomes
+            the <strong className="text-gold">top level (conscious mind)</strong>.
+          </span>
+        }
+      >
+        <div className="w-full max-w-[520px] rounded-2xl border border-rule bg-card/90 p-4 space-y-3">
+          <svg viewBox="0 0 460 156" className="w-full h-auto">
+            <path
+              d="M 86 78 C 86 24, 186 24, 230 78 C 274 132, 374 132, 374 78 C 374 24, 274 24, 230 78 C 186 132, 86 132, 86 78 Z"
+              fill="none"
+              stroke={t.gold}
+              strokeWidth="22"
+              strokeOpacity="0.22"
             />
-          </g>
-          <text x="150" y="196" textAnchor="middle" fill={ink} fontSize="11" fontWeight="700">
-            “Bottom” (Mindless Ants)
-          </text>
-          <text x="350" y="196" textAnchor="middle" fill={ink} fontSize="11" fontWeight="700">
-            “Top” (Conscious Mind)
-          </text>
-          <text x="250" y="220" textAnchor="middle" fill={muted} fontSize="10">
-            Walk straight ahead without ever crossing an edge—and the bottom smoothly becomes the top!
-          </text>
-        </svg>
-      </div>
+            <path
+              d="M 86 78 C 86 24, 186 24, 230 78 C 274 132, 374 132, 374 78 C 374 24, 274 24, 230 78 C 186 132, 86 132, 86 78 Z"
+              fill="none"
+              stroke={t.gold}
+              strokeWidth="3"
+              strokeDasharray="7 5"
+            />
+            {/* Clean glowing geometric explorer beacon (zero cartoon emoji!) */}
+            <g>
+              <circle r="9" fill={t.sage} opacity="0.28" />
+              <circle r="5" fill={t.sage} stroke={t.panel} strokeWidth="1.8" />
+              <animateMotion
+                dur="6s"
+                repeatCount="indefinite"
+                path="M 86 78 C 86 24, 186 24, 230 78 C 274 132, 374 132, 374 78 C 374 24, 274 24, 230 78 C 186 132, 86 132, 86 78 Z"
+              />
+            </g>
+          </svg>
+
+          <div className="grid grid-cols-2 gap-2 text-center text-xs">
+            <div className="rounded-xl border border-cobalt/35 bg-cobalt/8 px-3 py-1.5 font-semibold text-cobalt">
+              Left Loop · Mindless Parts
+            </div>
+            <div className="rounded-xl border border-gold/45 bg-gold/10 px-3 py-1.5 font-semibold text-gold">
+              Right Loop · Conscious Whole
+            </div>
+          </div>
+        </div>
+      </StageShell>
     );
   }
 
+  const showCloud = state.antZoom >= 62;
+  const lineIdx = state.antZoom < 75 ? 0 : state.antZoom < 90 ? 1 : 2;
+  const zoomStage =
+    state.antZoom < 35 ? 'Micro · Mindless Ants' : state.antZoom < 62 ? 'Mid · Active Teams' : 'Macro · Aunt Hillary';
+
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-3 pt-14 sm:p-4 sm:pt-14 select-none">
-      <div className="w-full max-w-[560px] overflow-hidden rounded-2xl border border-rule shadow-sm">
-        <canvas ref={canvasRef} className="block w-full h-auto" />
-      </div>
-      <div className="flex items-center gap-3 font-mono text-[10.5px] font-bold text-whisper">
-        <span className={state.antZoom < 35 ? 'text-gold' : ''}>🐜 Micro: Mindless Ants</span>
-        <span>→</span>
-        <span className={state.antZoom >= 35 && state.antZoom < 65 ? 'text-sage' : ''}>
-          ⚡ Mid: Teams
+    <StageShell
+      eyebrow="Act VII · Aunt Hillary’s Ant Colony"
+      badge={
+        <span className="rounded-full border border-sage/45 bg-sage/12 px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-sage">
+          {zoomStage}
         </span>
-        <span>→</span>
-        <span className={state.antZoom >= 65 ? 'text-gold' : ''}>💭 Macro: Aunt Hillary</span>
+      }
+      footer={
+        <span>
+          Drag the <strong className="text-ink">Micro Ants ⇄ Macro Mind</strong> slider below to watch
+          mindless local rules coalesce into a thinking personality.
+        </span>
+      }
+    >
+      <div className="relative w-full max-w-[560px] overflow-hidden rounded-2xl border border-rule shadow-sm">
+        <canvas ref={canvasRef} className="block w-full h-auto" />
+
+        {/* Crisp HTML Speech Card Overlay when Zoomed Out (Wraps cleanly, NEVER overflows!) */}
+        {showCloud && (
+          <div className="absolute inset-0 flex items-center justify-center p-4 bg-paper/25 backdrop-blur-[2px]">
+            <div className="w-full max-w-[360px] rounded-2xl border-2 border-gold bg-card/95 px-4 py-3 text-center shadow-float space-y-1">
+              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-gold">
+                Aunt Hillary · Emergent Colony Mind
+              </div>
+              <div className="font-display text-sm sm:text-base font-semibold leading-snug text-ink">
+                {HILLARY_LINES[(lineIdx + state.antPulseCount) % HILLARY_LINES.length]}
+              </div>
+              <div className="text-[11px] font-medium text-sage">
+                Same ants underneath — conscious personality on top.
+              </div>
+            </div>
+          </div>
+        )}
       </div>
-    </div>
+    </StageShell>
   );
 };
 
@@ -490,209 +528,206 @@ export const Act7AntColonyMobiusExplorable: React.FC<ActExplorableProps> = ({ st
    ACT VIII: BLOOP/FLOOP LOOP TRACK + VIDEO CAMERA POINTED AT LIVE TV ("I" LOOP)
    ============================================================================ */
 export const Act8BloopMirrorExplorable: React.FC<ActExplorableProps> = ({ state, isDark }) => {
-  const ink = isDark ? '#f4f2ec' : '#18181b';
-  const muted = isDark ? '#9ca3af' : '#52525b';
-  const cardBg = isDark ? '#141824' : '#ffffff';
+  const t = getDiagramTheme(isDark);
 
   if (state.act8Mode === 'bloop') {
     const kind = state.loopKind;
     const step = state.loopStep;
     const pct =
       kind === 'bloop'
-        ? Math.min(1, step / 12)
+        ? Math.min(100, (step / 12) * 100)
         : kind === 'floop-good'
-        ? Math.min(1, step / 18)
-        : ((step % 24) / 24);
-    const runnerX = 72 + pct * 370;
+        ? Math.min(100, (step / 18) * 100)
+        : ((step % 24) / 24) * 100;
 
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center p-3 pt-14 sm:p-5 sm:pt-14 select-none">
-        <svg viewBox="0 0 540 230" className="w-full max-w-[540px] h-auto">
-          <text
-            x="270"
-            y="24"
-            textAnchor="middle"
-            fill={kind === 'bloop' ? '#34d3a8' : kind === 'floop-good' ? '#5c94ff' : '#ff5c42'}
-            fontSize="12"
-            fontFamily="monospace"
-            fontWeight="800"
-          >
-            {kind === 'bloop'
-              ? '⏱️ BLOOP (BOUNDED LOOP) · GUARANTEED TO HALT AT 12!'
-              : kind === 'floop-good'
-              ? '🔓 FLOOP (FREE LOOP) · HALTS WHEN ANSWER FOUND (STEP 18)'
-              : '∞ FLOOP (INFINITE SEARCH) · NO FINISH GATE — RUNS FOREVER!'}
-          </text>
-
-          {/* Main Racetrack */}
-          <rect
-            x="56"
-            y="92"
-            width="428"
-            height="44"
-            rx="22"
-            fill={cardBg}
-            stroke={kind === 'floop-inf' ? '#ff5c42' : '#f0b444'}
-            strokeWidth="2.5"
-          />
-
-          {/* Progress Fill */}
-          <rect
-            x="60"
-            y="96"
-            width={Math.max(24, pct * 420)}
-            height="36"
-            rx="18"
-            fill={
+      <StageShell
+        eyebrow="Act VIII · BlooP vs. FlooP Computation"
+        badge={
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-bold ${
               kind === 'bloop'
-                ? 'rgba(52,211,168,0.28)'
+                ? 'border-sage/50 bg-sage/12 text-sage'
                 : kind === 'floop-good'
-                ? 'rgba(92,148,255,0.28)'
-                : 'rgba(255,92,66,0.28)'
-            }
-          />
-
-          {/* Finish Gate (BlooP has strict clockwork wall; FlooP-inf has Infinity portal!) */}
-          {kind === 'bloop' ? (
-            <g>
-              <line x1="454" y1="64" x2="454" y2="162" stroke="#34d3a8" strokeWidth="4" />
-              <rect x="412" y="44" width="84" height="22" rx="11" fill="#34d3a8" />
-              <text x="454" y="59" textAnchor="middle" fill="#052e22" fontSize="10" fontWeight="800">
-                MAX = 12 ✓
-              </text>
-            </g>
-          ) : kind === 'floop-good' ? (
-            <g>
-              <rect x="412" y="44" width="90" height="22" rx="11" fill="#5c94ff" />
-              <text x="457" y="59" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="800">
-                FOUND! (18)
-              </text>
-            </g>
-          ) : (
-            <g>
-              <circle cx="464" cy="114" r="24" fill="rgba(255,92,66,0.22)" stroke="#ff5c42" strokeWidth="2.5" />
-              <text x="464" y="121" textAnchor="middle" fill="#ff5c42" fontSize="22" fontWeight="800">
-                ∞
-              </text>
-            </g>
-          )}
-
-          {/* Runner Step Pill */}
-          <g transform={`translate(${runnerX}, 114)`}>
-            <circle r="15" fill="#f0b444" stroke={cardBg} strokeWidth="2.5" />
-            <text y="4" textAnchor="middle" fill="#18181b" fontSize="11" fontWeight="800" fontFamily="monospace">
-              {step}
-            </text>
-          </g>
-
-          <text x="270" y="182" textAnchor="middle" fill={ink} fontSize="12" fontWeight="700">
+                ? 'border-cobalt/50 bg-cobalt/12 text-cobalt'
+                : 'border-vermilion/50 bg-vermilion/12 text-vermilion'
+            }`}
+          >
+            {kind === 'floop-inf' ? <InfinityIcon className="h-3.5 w-3.5" /> : <Timer className="h-3 w-3" />}
+            <span>
+              {kind === 'bloop'
+                ? 'Bounded · Max 12'
+                : kind === 'floop-good'
+                ? 'Free Loop · Halts at 18'
+                : 'Free Loop · Never Halts'}
+            </span>
+          </span>
+        }
+        footer={
+          <span>
             {kind === 'bloop'
-              ? 'Safe, predictable—but cannot compute everything!'
+              ? 'BlooP loops always halt safely—but cannot compute every possible algorithm.'
               : kind === 'floop-good'
-              ? 'Unlocking unbounded search grants full Turing power!'
-              : 'The price of full power: you can never be 100% sure a loop will halt!'}
-          </text>
-          <text x="270" y="204" textAnchor="middle" fill={muted} fontSize="10">
-            Press “Run Loop” below to watch the counter race!
-          </text>
-        </svg>
-      </div>
+              ? 'FlooP unlocks full Turing power by allowing open-ended search until a target is found.'
+              : 'The price of universal computing power (Turing’s Halting Problem): some loops run forever!'}
+          </span>
+        }
+      >
+        <div className="w-full max-w-[540px] rounded-2xl border border-rule bg-card p-5 space-y-4">
+          <div className="flex items-center justify-between gap-2 font-mono text-xs">
+            <span className="font-bold text-ink">Step Counter: {step}</span>
+            <span
+              className={`rounded-lg px-2.5 py-0.5 font-bold ${
+                kind === 'bloop'
+                  ? 'bg-sage/15 text-sage'
+                  : kind === 'floop-good'
+                  ? 'bg-cobalt/15 text-cobalt'
+                  : 'bg-vermilion/15 text-vermilion'
+              }`}
+            >
+              {kind === 'bloop'
+                ? 'Gate: 12 Steps'
+                : kind === 'floop-good'
+                ? 'Target Found @ 18'
+                : 'No Finish Gate (∞)'}
+            </span>
+          </div>
+
+          {/* Crisp Progress Track (Pure HTML — 0% text collision on any viewport!) */}
+          <div className="relative h-10 w-full overflow-hidden rounded-full border-2 border-rule-strong bg-paper p-1">
+            <div
+              className={`h-full rounded-full transition-all duration-150 flex items-center justify-end pr-2.5 font-mono text-xs font-extrabold ${
+                kind === 'bloop'
+                  ? 'bg-sage text-stone-950'
+                  : kind === 'floop-good'
+                  ? 'bg-cobalt text-white'
+                  : 'bg-vermilion text-white'
+              }`}
+              style={{ width: `${Math.max(12, pct)}%` }}
+            >
+              {step}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2 text-center font-mono text-[10.5px]">
+            <div className="rounded-xl border border-rule bg-paper/70 py-1.5 text-whisper">
+              Start (0)
+            </div>
+            <div className="rounded-xl border border-rule bg-paper/70 py-1.5 text-ink font-semibold">
+              {kind === 'floop-inf' ? 'Looping Forever' : `Progress ${Math.round(pct)}%`}
+            </div>
+            <div className="rounded-xl border border-rule bg-paper/70 py-1.5 text-gold font-bold">
+              {kind === 'bloop' ? 'Halt (12)' : kind === 'floop-good' ? 'Halt (18)' : '∞'}
+            </div>
+          </div>
+        </div>
+      </StageShell>
     );
   }
 
-  // MODE: VIDEO CAMERA ON TRIPOD POINTED AT LIVE TV SCREEN -> INFINITE SELF "I" LOOP!
+  // MODE: VIDEO CAMERA ON TRIPOD POINTED AT LIVE TV SCREEN -> INFINITE SELF "I" LOOP
   const depth = state.mirrorDepth;
   const twist = state.mirrorTwist;
 
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center p-3 pt-14 sm:p-4 sm:pt-14 select-none">
-      <svg viewBox="0 0 560 250" className="w-full max-w-[560px] h-auto">
-        {/* LEFT: Concrete Illustrated Video Camera on Tripod */}
-        <g>
-          {/* Tripod Legs */}
-          <line x1="88" y1="152" x2="54" y2="218" stroke="#9ca3af" strokeWidth="3.5" strokeLinecap="round" />
-          <line x1="88" y1="152" x2="88" y2="222" stroke="#9ca3af" strokeWidth="3.5" strokeLinecap="round" />
-          <line x1="88" y1="152" x2="122" y2="218" stroke="#9ca3af" strokeWidth="3.5" strokeLinecap="round" />
-          {/* Camera Body */}
-          <rect x="44" y="106" width="84" height="48" rx="10" fill={isDark ? '#262d40' : '#334155'} stroke="#f0b444" strokeWidth="2" />
-          {/* Lens Hood pointing RIGHT toward the TV */}
-          <polygon points="128,116 154,108 154,152 128,144" fill="#18181b" stroke="#f0b444" strokeWidth="2" />
-          {/* Recording Red Dot */}
-          <circle cx="62" cy="122" r="4.5" fill="#ff5c42">
-            <animate attributeName="opacity" values="1;0.25;1" dur="1.1s" repeatCount="indefinite" />
-          </circle>
-          <text x="86" y="142" textAnchor="middle" fill="#f4f2ec" fontSize="9" fontFamily="monospace" fontWeight="700">
-            CAM REC
-          </text>
-          <text x="88" y="92" textAnchor="middle" fill={muted} fontSize="10" fontWeight="700">
-            Video Camera
-          </text>
-        </g>
-
-        {/* Glowing Video Feed Beam from Camera Lens → TV Screen! */}
-        <polygon
-          points="156,112 226,38 226,220 156,148"
-          fill="rgba(240,180,68,0.12)"
-          stroke="#f0b444"
-          strokeOpacity="0.4"
-          strokeDasharray="5 4"
-        />
-
-        {/* RIGHT: Live Television Screen showing Infinite Nested Self-Mirror ("I") */}
-        <g>
-          {/* TV Outer Frame */}
-          <rect
-            x="226"
-            y="24"
-            width="298"
-            height="208"
-            rx="20"
-            fill={isDark ? '#181e2c' : '#27272a'}
-            stroke="#f0b444"
-            strokeWidth="2.5"
-          />
-          {/* Inner Screen Viewport */}
-          <rect x="242" y="38" width="266" height="176" rx="12" fill="#0b0e16" />
-
-          {/* Recursive Nested TV Screens spiraling inward with Depth & Twist! */}
-          <g transform="translate(375, 126)">
-            {Array.from({ length: depth }).map((_, i) => {
-              const scale = Math.pow(0.83, i);
-              const rot = (twist * i) / 2.2;
-              const stroke = i % 3 === 0 ? '#f0b444' : i % 3 === 1 ? '#5c94ff' : '#34d3a8';
-              return (
-                <rect
-                  key={i}
-                  x={-118 * scale}
-                  y={-76 * scale}
-                  width={236 * scale}
-                  height={152 * scale}
-                  rx={10 * scale}
-                  fill="none"
-                  stroke={stroke}
-                  strokeWidth={Math.max(1.2, 2.6 * scale)}
-                  strokeOpacity={Math.max(0.35, 1 - i * 0.05)}
-                  transform={`rotate(${rot})`}
-                />
-              );
-            })}
-
-            {/* Radiant Self "I" at the center of the feedback tunnel! */}
-            <circle r="22" fill="rgba(240,180,68,0.22)" stroke="#f0b444" strokeWidth="2" />
-            <text y="8" textAnchor="middle" fill="#f8d277" fontSize="24" fontFamily="Georgia, serif" fontWeight="700">
-              “I”
+    <StageShell
+      eyebrow="Act VIII · Video-Feedback Strange Loop"
+      badge={
+        <>
+          <span className="rounded-full border border-gold/45 bg-gold/12 px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-gold">
+            Depth {depth}
+          </span>
+          <span className="rounded-full border border-cobalt/45 bg-cobalt/12 px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-cobalt">
+            Twist {twist}°
+          </span>
+        </>
+      }
+      footer={
+        <span>
+          Hofstadter’s metaphor for consciousness: when a video camera films its own live monitor,
+          an infinite vortex of nested frames births a shimmering <strong className="text-gold">“I”</strong>.
+        </span>
+      }
+    >
+      <div className="w-full max-w-[560px] rounded-2xl border border-rule bg-card/90 p-3 sm:p-4">
+        <svg viewBox="0 0 540 206" className="w-full h-auto">
+          {/* LEFT: Illustrated Video Camera on Tripod */}
+          <g>
+            <line x1="84" y1="130" x2="52" y2="192" stroke={t.muted} strokeWidth="3.2" strokeLinecap="round" />
+            <line x1="84" y1="130" x2="84" y2="196" stroke={t.muted} strokeWidth="3.2" strokeLinecap="round" />
+            <line x1="84" y1="130" x2="116" y2="192" stroke={t.muted} strokeWidth="3.2" strokeLinecap="round" />
+            <rect
+              x="40"
+              y="84"
+              width="84"
+              height="48"
+              rx="10"
+              fill={isDark ? '#252c40' : '#334155'}
+              stroke={t.gold}
+              strokeWidth="1.8"
+            />
+            <polygon points="124,94 150,86 150,130 124,122" fill="#18181b" stroke={t.gold} strokeWidth="1.8" />
+            <circle cx="58" cy="100" r="4" fill={t.vermilion}>
+              <animate attributeName="opacity" values="1;0.25;1" dur="1.1s" repeatCount="indefinite" />
+            </circle>
+            <text x="82" y="120" textAnchor="middle" fill="#f5f6fa" fontSize="9" fontFamily="monospace" fontWeight="700">
+              CAM REC
             </text>
           </g>
 
-          <text x="375" y="16" textAnchor="middle" fill="#f0b444" fontSize="10" fontFamily="monospace" fontWeight="700">
-            LIVE TV FEEDBACK TUNNEL (DEPTH {depth} · TWIST {twist}°)
-          </text>
-        </g>
+          {/* Glowing Feedback Cone */}
+          <polygon
+            points="152,90 220,20 220,194 152,126"
+            fill="rgba(240,180,68,0.11)"
+            stroke={t.gold}
+            strokeOpacity="0.4"
+            strokeDasharray="5 4"
+          />
 
-        <text x="280" y="246" textAnchor="middle" fill={muted} fontSize="10">
-          Hofstadter’s video-feedback metaphor: a system pointing its lens at itself births a luminous “I”!
-        </text>
-      </svg>
-    </div>
+          {/* RIGHT: Live TV Screen with Recursive Nested Frames */}
+          <g>
+            <rect
+              x="220"
+              y="10"
+              width="302"
+              height="186"
+              rx="18"
+              fill={isDark ? '#181e2c' : '#27272a'}
+              stroke={t.gold}
+              strokeWidth="2.2"
+            />
+            <rect x="234" y="22" width="274" height="162" rx="11" fill="#0b0e16" />
+
+            <g transform="translate(371, 103)">
+              {Array.from({ length: depth }).map((_, i) => {
+                const scale = Math.pow(0.83, i);
+                const rot = (twist * i) / 2.2;
+                const stroke = i % 3 === 0 ? t.gold : i % 3 === 1 ? t.cobalt : t.sage;
+                return (
+                  <rect
+                    key={i}
+                    x={-120 * scale}
+                    y={-70 * scale}
+                    width={240 * scale}
+                    height={140 * scale}
+                    rx={9 * scale}
+                    fill="none"
+                    stroke={stroke}
+                    strokeWidth={Math.max(1.2, 2.4 * scale)}
+                    strokeOpacity={Math.max(0.35, 1 - i * 0.05)}
+                    transform={`rotate(${rot})`}
+                  />
+                );
+              })}
+
+              <circle r="21" fill="rgba(240,180,68,0.2)" stroke={t.gold} strokeWidth="2" />
+              <text y="8" textAnchor="middle" fill="#f8d277" fontSize="22" fontFamily="Georgia, serif" fontWeight="700">
+                “I”
+              </text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </StageShell>
   );
 };
