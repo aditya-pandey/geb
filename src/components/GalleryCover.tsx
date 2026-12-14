@@ -20,9 +20,9 @@ export const GalleryCover: React.FC<GalleryCoverProps> = ({
   const nextAct = ALL_ACTS.find((a) => !completedActIds.has(a.id)) ?? ALL_ACTS[0];
 
   return (
-    <div className="relative flex flex-1 min-h-0 flex-col overflow-hidden">
+    <div className="relative flex flex-1 flex-col lg:min-h-0 lg:overflow-hidden">
       {/* FULL-BLEED INTERACTIVE 3D GOLDEN BRAID CANVAS */}
-      <div className="absolute inset-0">
+      <div className="relative h-[320px] w-full shrink-0 lg:absolute lg:inset-0 lg:h-auto">
         <Interactive3DCanvas
           worldKey="hero-braid"
           interactiveState={DEFAULT_INTERACTIVE_STATE}
@@ -31,11 +31,11 @@ export const GalleryCover: React.FC<GalleryCoverProps> = ({
         />
       </div>
 
-      {/* Subtle directional vignette on left so Syne display title pops cleanly over 3D space */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-paper/90 via-paper/45 to-transparent sm:via-paper/30" />
+      {/* Subtle directional vignette on desktop so display title pops cleanly over 3D space */}
+      <div className="pointer-events-none hidden lg:block absolute inset-0 bg-gradient-to-r from-paper/90 via-paper/45 to-transparent sm:via-paper/30" />
 
-      {/* CENTER-LEFT HERO TYPOGRAPHY (NO SCROLLING!) */}
-      <div className="pointer-events-none relative z-10 flex flex-1 items-center px-6 sm:px-10 lg:px-14">
+      {/* HERO TYPOGRAPHY */}
+      <div className="pointer-events-none relative z-10 flex flex-1 items-center px-5 py-6 sm:px-10 lg:px-14 lg:py-0">
         <div className="pointer-events-auto max-w-xl space-y-5">
           <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-card/80 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-gold backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5" />

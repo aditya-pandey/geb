@@ -56,9 +56,9 @@ export default function App() {
   }, []);
 
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-paper text-ink">
+    <div className="flex min-h-screen w-full flex-col bg-paper text-ink lg:h-screen lg:overflow-hidden">
       {/* Slim Architectural Top Chrome */}
-      <header className="z-30 flex h-12 shrink-0 items-center justify-between border-b border-rule bg-paper/95 px-5 backdrop-blur-md select-none">
+      <header className="sticky top-0 z-30 flex h-12 shrink-0 items-center justify-between border-b border-rule bg-paper/95 px-4 sm:px-5 backdrop-blur-md select-none">
         <button
           onClick={() => setActiveActId(null)}
           className="flex items-center gap-2.5 text-left group"

@@ -149,9 +149,9 @@ export const SpatialStoryStudio: React.FC<SpatialStoryStudioProps> = ({
   const isRiddle = sceneIdx === totalScenes - 1;
 
   return (
-    <div className="flex flex-1 min-h-0 flex-col lg:flex-row overflow-hidden">
-      {/* ================= LEFT / MAIN: FULL-HEIGHT 3D STAGE + TACTILE INSTRUMENT DOCK ================= */}
-      <div className="relative flex flex-1 min-h-0 flex-col lg:w-[63%]">
+    <div className="flex flex-1 flex-col lg:min-h-0 lg:flex-row lg:overflow-hidden">
+      {/* ================= LEFT / MAIN: 3D STAGE + TACTILE INSTRUMENT DOCK ================= */}
+      <div className="relative flex flex-col lg:flex-1 lg:min-h-0 lg:w-[63%]">
         {/* Floating minimal top-left Act Badge + Quick Roman Switcher */}
         <div className="pointer-events-none absolute left-4 top-4 z-10 flex flex-wrap items-center gap-2 max-w-[72%]">
           <button
@@ -179,7 +179,7 @@ export const SpatialStoryStudio: React.FC<SpatialStoryStudioProps> = ({
         </div>
 
         {/* Live Interactive 3D World */}
-        <div className="relative flex-1 min-h-[280px]">
+        <div className="relative h-[340px] sm:h-[420px] lg:h-auto lg:flex-1 lg:min-h-[280px]">
           <Interactive3DCanvas
             worldKey={act.toyId}
             rebuildKey={rebuildKey}
@@ -194,8 +194,8 @@ export const SpatialStoryStudio: React.FC<SpatialStoryStudioProps> = ({
         </div>
       </div>
 
-      {/* ================= RIGHT: ZERO-SCROLL PAGINATED STORYBOOK CARD DECK ================= */}
-      <aside className="flex flex-col border-t border-rule bg-card lg:w-[37%] lg:max-w-[490px] lg:border-l lg:border-t-0 min-h-0">
+      {/* ================= RIGHT: STORYBOOK CARD DECK ================= */}
+      <aside className="flex flex-col border-t border-rule bg-card lg:w-[37%] lg:max-w-[490px] lg:border-l lg:border-t-0 lg:min-h-0">
         {/* Act Title Header + Scene Progress Dots */}
         <div className="shrink-0 border-b border-rule px-6 py-4 space-y-3 select-none">
           <div className="flex items-center justify-between gap-2">
@@ -242,8 +242,8 @@ export const SpatialStoryStudio: React.FC<SpatialStoryStudioProps> = ({
           </div>
         </div>
 
-        {/* Single Focused Paginated Story Scene (Fits Cleanly Without Long Scrolling!) */}
-        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+        {/* Single Focused Paginated Story Scene */}
+        <div className="px-5 py-5 space-y-4 lg:flex-1 lg:overflow-y-auto lg:px-6">
           {/* SCENE 0: ACHILLES & TORTOISE PARABLE DIALOGUE */}
           {isDialogue && (
             <div className="space-y-3">
