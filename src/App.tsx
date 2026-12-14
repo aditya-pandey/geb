@@ -41,6 +41,10 @@ export default function App() {
     }
   }, [isDark]);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [activeActId]);
+
   const handleCompleteAct = useCallback((actId: string) => {
     setCompletedActIds((prev) => {
       if (prev.has(actId)) return prev;
@@ -66,14 +70,14 @@ export default function App() {
           <span className="flex h-7 w-7 items-center justify-center rounded-full border border-gold/50 bg-gold/15 font-display text-base font-semibold text-gold group-hover:scale-105 transition">
             ∞
           </span>
-          <span className="font-display text-base font-semibold tracking-tight text-ink">
-            Gödel, Escher, Bach <span className="italic text-gold font-medium text-sm ml-1">3D Odyssey</span>
+          <span className="font-display text-sm sm:text-base font-semibold tracking-tight text-ink whitespace-nowrap">
+            Gödel, Escher, Bach <span className="hidden sm:inline italic text-gold font-medium text-sm ml-1">3D Odyssey</span>
           </span>
         </button>
 
-        <div className="flex items-center gap-3">
-          <span className="hidden sm:inline font-sans text-xs font-medium text-whisper">
-            {completedActIds.size} of {ALL_ACTS.length} Acts Completed
+        <div className="flex items-center gap-2.5">
+          <span className="font-mono text-[11px] font-semibold text-whisper">
+            {completedActIds.size}/{ALL_ACTS.length} <span className="hidden sm:inline">Acts</span>
           </span>
           <button
             onClick={() => setIsDark((d) => !d)}

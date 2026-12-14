@@ -220,7 +220,7 @@ export function buildAct1StaircaseWorld(
   group.add(clockGroup);
 
   const trayLbl = createMuseumLabel(`Current String: ${str}`, HEX.gold, isDark);
-  trayLbl.position.set(0, -1.95, 3.05);
+  trayLbl.position.set(0, -1.78, 2.75);
   group.add(trayLbl);
 
   return {
@@ -746,7 +746,7 @@ export function buildAct3PortalLabyrinthWorld(
     animatedArtifacts.push(artifact);
 
     const lbl = createMuseumLabel(ps.name, ps.hex, isDark);
-    lbl.position.set(0, -frameH / 2 - 0.36, 0);
+    lbl.position.set(0, -frameH / 2 - 0.16, 0.2);
     pg.add(lbl);
 
     group.add(pg);

@@ -270,14 +270,15 @@ export const Interactive3DCanvas: React.FC<Interactive3DCanvasProps> = ({
       />
 
       {!hideHud && (
-        <div className="absolute right-4 top-4 z-10 flex items-center gap-1.5">
+        <div className="absolute bottom-3 right-3 sm:bottom-auto sm:top-4 sm:right-4 z-10 flex items-center gap-1.5">
           <button
             onClick={() => setShowLabels((v) => !v)}
-            className="flex items-center gap-1 rounded-full border border-rule-strong bg-card/85 px-2.5 py-1.5 font-mono text-[10px] font-bold text-ink backdrop-blur-md hover:bg-wash transition"
+            aria-pressed={showLabels}
+            className="flex items-center gap-1 rounded-full border border-rule-strong bg-card/85 px-2.5 py-1.5 font-sans text-[11px] font-semibold text-ink backdrop-blur-md hover:bg-wash transition"
             title="Toggle 3D callouts"
           >
             {showLabels ? <Eye className="h-3.5 w-3.5 text-gold" /> : <EyeOff className="h-3.5 w-3.5 text-whisper" />}
-            <span>Labels</span>
+            <span className="hidden sm:inline">Labels</span>
           </button>
           <button
             onClick={() => setPaused((p) => !p)}

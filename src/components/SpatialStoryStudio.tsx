@@ -152,22 +152,22 @@ export const SpatialStoryStudio: React.FC<SpatialStoryStudioProps> = ({
     <div className="flex flex-1 flex-col lg:min-h-0 lg:flex-row lg:overflow-hidden">
       {/* ================= LEFT / MAIN: 3D STAGE + TACTILE INSTRUMENT DOCK ================= */}
       <div className="relative flex flex-col lg:flex-1 lg:min-h-0 lg:w-[63%]">
-        {/* Floating minimal top-left Act Badge + Quick Roman Switcher */}
-        <div className="pointer-events-none absolute left-4 top-4 z-10 flex flex-wrap items-center gap-2 max-w-[72%]">
+        {/* Floating minimal top-left Act Badge + Quick Roman Switcher (Visible on both Mobile & Desktop!) */}
+        <div className="pointer-events-none absolute left-3 top-3 z-10 flex items-center gap-1.5 max-w-[calc(100%-24px)] sm:left-4 sm:top-4 sm:gap-2 sm:max-w-[66%]">
           <button
             onClick={onBackToCover}
-            className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-rule-strong bg-card/85 px-3 py-1.5 font-mono text-[11px] font-bold text-ink backdrop-blur-md hover:border-gold transition"
+            className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-rule-strong bg-card/90 px-2.5 py-1.5 font-sans text-[11px] font-semibold text-ink backdrop-blur-md hover:border-gold transition shrink-0"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Gallery</span>
+            <span className="hidden sm:inline">Gallery</span>
           </button>
 
-          <div className="pointer-events-auto hidden sm:flex items-center gap-0.5 rounded-full border border-rule-strong bg-card/85 p-0.5 backdrop-blur-md">
+          <div className="pointer-events-auto flex items-center gap-0.5 rounded-full border border-rule-strong bg-card/90 p-0.5 backdrop-blur-md overflow-x-auto max-w-full">
             {ALL_ACTS.map((a, idx) => (
               <button
                 key={a.id}
                 onClick={() => onSelectAct(a.id)}
-                className={`rounded-full px-2 py-1 font-mono text-[10px] font-bold transition ${
+                className={`rounded-full px-2 py-1 font-mono text-[10px] font-bold transition shrink-0 ${
                   a.id === act.id ? 'bg-gold text-stone-950' : 'text-whisper hover:text-ink'
                 }`}
                 title={`Act ${ROMAN[idx]}: ${a.title}`}
@@ -197,7 +197,7 @@ export const SpatialStoryStudio: React.FC<SpatialStoryStudioProps> = ({
       {/* ================= RIGHT: STORYBOOK CARD DECK ================= */}
       <aside className="flex flex-col border-t border-rule bg-card lg:w-[37%] lg:max-w-[490px] lg:border-l lg:border-t-0 lg:min-h-0">
         {/* Act Title Header + Scene Progress Dots */}
-        <div className="shrink-0 border-b border-rule px-6 py-4 space-y-3 select-none">
+        <div className="shrink-0 border-b border-rule px-5 py-3 space-y-2.5 select-none lg:px-6">
           <div className="flex items-center justify-between gap-2">
             <span className="font-sans text-[11px] font-semibold uppercase tracking-wider text-gold">
               Act {ROMAN[act.actNumber - 1]} · {act.lectureLabel}
@@ -206,14 +206,14 @@ export const SpatialStoryStudio: React.FC<SpatialStoryStudioProps> = ({
               href={act.videoUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 font-sans text-xs text-whisper hover:text-gold transition"
+              className="inline-flex items-center gap-1 font-sans text-xs font-medium text-gold hover:underline transition"
             >
               <span>MIT Video ({act.duration})</span>
               <ExternalLink className="h-3 w-3" />
             </a>
           </div>
 
-          <h1 className="font-display text-[23px] font-semibold leading-snug tracking-[-0.015em] text-ink">
+          <h1 className="font-display text-[20px] font-semibold leading-snug tracking-[-0.015em] text-ink">
             {act.title}
           </h1>
 
@@ -243,31 +243,31 @@ export const SpatialStoryStudio: React.FC<SpatialStoryStudioProps> = ({
         </div>
 
         {/* Single Focused Paginated Story Scene */}
-        <div className="px-5 py-5 space-y-4 lg:flex-1 lg:overflow-y-auto lg:px-6">
+        <div className="px-5 py-3.5 space-y-3 lg:flex-1 lg:overflow-y-auto lg:px-6">
           {/* SCENE 0: ACHILLES & TORTOISE PARABLE DIALOGUE */}
           {isDialogue && (
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               <div>
                 <div className="font-sans text-[11px] font-semibold uppercase tracking-wider text-cobalt">
-                  Scene 1 of {totalScenes} · Opening Story
+                  Scene 1 of {totalScenes} — Opening Story
                 </div>
-                <h2 className="mt-0.5 font-display text-xl font-semibold text-ink">
+                <h2 className="mt-0.5 font-display text-lg font-semibold text-ink">
                   {act.dialogueTitle}
                 </h2>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 {act.dialogue.map((line, i) => (
                   <div
                     key={i}
-                    className="flex items-start gap-2.5 rounded-2xl border border-rule bg-paper/80 px-3.5 py-2.5"
+                    className="flex items-start gap-2.5 rounded-xl border border-rule bg-paper/80 px-3 py-2"
                   >
-                    <span className="mt-0.5 text-base shrink-0">{SPEAKER_EMOJI[line.speaker]}</span>
+                    <span className="mt-0.5 text-sm shrink-0">{SPEAKER_EMOJI[line.speaker]}</span>
                     <div>
-                      <div className="font-sans text-[11px] font-bold uppercase tracking-wide text-gold">
+                      <div className="font-sans text-[10px] font-bold uppercase tracking-wide text-gold">
                         {line.speaker}
                       </div>
-                      <p className="mt-0.5 text-[14px] leading-[1.6] text-ink/95">
+                      <p className="mt-0.5 text-[13px] leading-[1.52] text-ink/95">
                         “{line.text}”
                       </p>
                     </div>
@@ -279,19 +279,19 @@ export const SpatialStoryStudio: React.FC<SpatialStoryStudioProps> = ({
 
           {/* SCENES 1..4: FOCUSED VISUAL STORY BEAT */}
           {activeBeat && (
-            <div className="space-y-4">
+            <div className="space-y-3.5">
               <div>
                 <div className="font-sans text-[11px] font-semibold uppercase tracking-wider text-gold">
-                  Scene {sceneIdx + 1} of {totalScenes} · {activeBeat.eyebrow}
+                  Scene {sceneIdx + 1} of {totalScenes} — {activeBeat.eyebrow.replace(/^\d+\s*·\s*/, '')}
                 </div>
-                <h2 className="mt-1 font-display text-[22px] font-semibold leading-snug text-ink">
+                <h2 className="mt-0.5 font-display text-[21px] font-semibold leading-snug text-ink">
                   {activeBeat.heading}
                 </h2>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {activeBeat.story.map((para, idx) => (
-                  <p key={idx} className="text-[15px] leading-[1.72] text-body">
+                  <p key={idx} className="text-[14.5px] leading-[1.68] text-body">
                     {para}
                   </p>
                 ))}
@@ -345,8 +345,8 @@ export const SpatialStoryStudio: React.FC<SpatialStoryStudioProps> = ({
           {isRiddle && (
             <div className="space-y-4">
               <div>
-                <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-sage">
-                  Scene {totalScenes} / {totalScenes} · Think Like Hofstadter
+                <div className="font-sans text-[11px] font-semibold uppercase tracking-wider text-sage">
+                  Scene {totalScenes} of {totalScenes} — Think Like Hofstadter
                 </div>
                 <h2 className="mt-1 font-display text-lg font-bold leading-snug text-ink">
                   {act.riddle.question}
@@ -393,12 +393,12 @@ export const SpatialStoryStudio: React.FC<SpatialStoryStudioProps> = ({
           )}
         </div>
 
-        {/* Pinned Zero-Scroll Pagination Controls */}
-        <div className="shrink-0 flex items-center justify-between gap-2.5 border-t border-rule bg-cream/70 px-5 py-3.5">
+        {/* Pinned Pagination Controls */}
+        <div className="shrink-0 flex items-center justify-between gap-2.5 border-t border-rule bg-cream/75 px-5 py-3">
           <button
             onClick={() => setSceneIdx((i) => Math.max(0, i - 1))}
             disabled={sceneIdx === 0}
-            className="inline-flex items-center gap-1.5 rounded-full border border-rule-strong bg-card px-4 py-2 font-mono text-xs font-bold text-ink hover:border-gold disabled:opacity-35 transition"
+            className="inline-flex items-center gap-1.5 rounded-full border border-rule-strong bg-card px-4 py-2 font-sans text-xs font-semibold text-ink hover:border-gold disabled:opacity-55 transition"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Prev</span>

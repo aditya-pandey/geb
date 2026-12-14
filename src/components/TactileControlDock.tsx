@@ -60,9 +60,9 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
   }, [loopRunning, state.loopStep, state.loopKind, toyId, onPatchState]);
 
   const pillBtn =
-    'rounded-full border border-rule-strong bg-card px-3 py-1.5 font-sans text-xs font-semibold text-ink hover:border-gold hover:text-gold transition disabled:opacity-35';
+    'rounded-full border border-rule-strong bg-card px-2.5 py-1 font-sans text-[11.5px] font-semibold text-ink hover:border-gold hover:text-gold transition disabled:opacity-55 shrink-0';
   const activePill =
-    'rounded-full bg-gold px-3.5 py-1.5 font-sans text-xs font-bold text-stone-950 shadow-sm transition';
+    'rounded-full bg-gold px-3 py-1 font-sans text-[11.5px] font-bold text-stone-950 shadow-sm transition shrink-0';
 
   /* ---------------- ACT 1: MU-PUZZLE & RISING CANON ---------------- */
   if (toyId === 'mu-puzzle') {
@@ -90,9 +90,9 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
     };
 
     return (
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="rounded-lg border border-gold/40 bg-gold/12 px-2.5 py-1 font-mono text-xs font-bold text-gold">
+      <div className="flex flex-wrap items-center justify-between gap-1.5">
+        <div className="flex flex-wrap items-center gap-1">
+          <span className="rounded-lg border border-gold/40 bg-gold/12 px-2 py-1 font-mono text-[11px] font-bold text-gold">
             {cur}
           </span>
           <button
@@ -100,28 +100,28 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
             disabled={!cur.endsWith('I')}
             className={pillBtn}
           >
-            +U (R1)
+            +U
           </button>
           <button
             onClick={() => apply('M' + cur.slice(1) + cur.slice(1), 4)}
             disabled={cur.length * 2 - 1 > 14}
             className={pillBtn}
           >
-            Double (R2)
+            Double
           </button>
           <button
             onClick={() => i3 !== -1 && apply(cur.slice(0, i3) + 'U' + cur.slice(i3 + 3), 7)}
             disabled={i3 === -1}
             className={pillBtn}
           >
-            III→U (R3)
+            III→U
           </button>
           <button
             onClick={() => uu !== -1 && apply(cur.slice(0, uu) + cur.slice(uu + 2), 9)}
             disabled={uu === -1}
             className={pillBtn}
           >
-            Drop UU (R4)
+            Drop UU
           </button>
           <button
             onClick={() => {
@@ -149,7 +149,7 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
           </button>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <button
             onClick={() => {
               playSoftClick(state.iModeLens ? 0 : 8);
@@ -157,18 +157,22 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
             }}
             className={state.iModeLens ? activePill : pillBtn}
           >
-            <span className="inline-flex items-center gap-1.5">
+            <span className="inline-flex items-center gap-1">
               <Eye className="h-3.5 w-3.5" />
-              I-Mode ({iCount} I’s · mod 3 = {iCount % 3})
+              I-Mode ({iCount} I · mod3={iCount % 3})
             </span>
           </button>
           <button
             onClick={toggleCanon}
-            className={state.canonKeyIdx !== null ? 'rounded-full bg-vermilion px-3 py-1.5 font-mono text-[11px] font-bold text-white' : 'rounded-full bg-cobalt px-3 py-1.5 font-mono text-[11px] font-bold text-white hover:brightness-110'}
+            className={
+              state.canonKeyIdx !== null
+                ? 'rounded-full bg-vermilion px-3 py-1 font-sans text-[11.5px] font-bold text-white shrink-0'
+                : 'rounded-full bg-cobalt px-3 py-1 font-sans text-[11.5px] font-bold text-white hover:brightness-110 shrink-0'
+            }
           >
             <span className="inline-flex items-center gap-1">
               <Music className="h-3.5 w-3.5" />
-              {state.canonKeyIdx !== null ? 'Stop Bach' : 'Bach Canon ♪'}
+              {state.canonKeyIdx !== null ? 'Stop Bach' : 'Bach Canon'}
             </span>
           </button>
         </div>
@@ -372,15 +376,15 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
                 playSoftClick(4);
                 onPatchState({ vinylState: 'bach' });
               }}
-              className={state.vinylState === 'bach' ? 'rounded-full bg-sage px-3 py-1.5 font-mono text-[11px] font-bold text-stone-950' : pillBtn}
+              className={state.vinylState === 'bach' ? 'rounded-full bg-sage px-3 py-1 font-sans text-[11.5px] font-bold text-stone-950' : pillBtn}
             >
-              Play Bach Aria ♪
+              Play Bach ♪
             </button>
             <button
               onClick={dropGodel}
-              className="rounded-full bg-vermilion px-3.5 py-1.5 font-mono text-[11px] font-bold text-white hover:brightness-110"
+              className="rounded-full bg-vermilion px-3 py-1 font-sans text-[11.5px] font-bold text-white hover:brightness-110"
             >
-              Drop Record “Unplayable on v{state.playerGen}” 💥
+              Drop “G-v{state.playerGen}” 💥
             </button>
             <button
               onClick={() => {
@@ -389,7 +393,7 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
               }}
               className={pillBtn}
             >
-              Buy Stronger Player (v{state.playerGen + 1})
+              Upgrade Player (v{state.playerGen + 1})
             </button>
           </div>
         ) : (
@@ -456,19 +460,19 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
   /* ---------------- ACT 6: 3D DNA QUINE & INCOMPLETENESS SPHERES ---------------- */
   if (toyId === 'quine-incompleteness') {
     return (
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
           <button
             onClick={() => onPatchState({ act6Mode: 'dna' })}
             className={state.act6Mode === 'dna' ? activePill : pillBtn}
           >
-            3D DNA Quine
+            DNA Quine
           </button>
           <button
             onClick={() => onPatchState({ act6Mode: 'spheres' })}
             className={state.act6Mode === 'spheres' ? activePill : pillBtn}
           >
-            3D Incompleteness Trap
+            Incompleteness
           </button>
         </div>
 
@@ -479,9 +483,9 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
                 playSoftClick(4);
                 onPatchState({ dnaMode: 'code' });
               }}
-              className={state.dnaMode === 'code' ? 'rounded-full bg-sage px-3 py-1.5 font-mono text-[11px] font-bold text-stone-950' : pillBtn}
+              className={state.dnaMode === 'code' ? 'rounded-full bg-sage px-3 py-1 font-sans text-[11.5px] font-bold text-stone-950' : pillBtn}
             >
-              Active CODE (Builds Proteins)
+              Code (Proteins)
             </button>
             <button
               onClick={() => {
@@ -490,7 +494,7 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
               }}
               className={state.dnaMode === 'data' ? activePill : pillBtn}
             >
-              Passive DATA (Clones Helix)
+              Data (Clone)
             </button>
             <button
               onClick={() => {
@@ -501,7 +505,7 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
             >
               <span className="inline-flex items-center gap-1">
                 <Sparkles className="h-3 w-3 text-gold" />
-                {quined ? '“has no proof” has no proof!' : 'Quine Demo'}
+                {quined ? 'Quined Self-Ref!' : 'Quine Demo'}
               </span>
             </button>
           </div>
