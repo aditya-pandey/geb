@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Daylight Gallery Stone */
+:root {
+  --bg-paper-rgb: 246 244 239;
+  --bg-cream-rgb: 238 235 228;
+  --bg-card-rgb: 255 255 253;
+  --bg-wash-rgb: 229 224 215;
+  --text-ink-rgb: 17 19 24;
+  --text-body-rgb: 55 60 72;
+  --text-whisper-rgb: 108 114 128;
+  --border-rule: rgba(17, 19, 24, 0.10);
+  --border-rule-strong: rgba(17, 19, 24, 0.20);
+  --accent-gold-rgb: 196 127 18;
+  --accent-cobalt-rgb: 37 99 235;
+  --accent-vermilion-rgb: 220 53 42;
+  --accent-sage-rgb: 13 148 136;
+  --shadow-book: 0 24px 60px -24px rgba(17, 19, 24, 0.18), 0 2px 6px rgba(17, 19, 24, 0.05);
+  --shadow-float: 0 12px 32px -10px rgba(17, 19, 24, 0.14);
+}
+
+/* Velvet Gallery Nocturne */
+.dark {
+  --bg-paper-rgb: 11 13 18;
+  --bg-cream-rgb: 17 20 28;
+  --bg-card-rgb: 22 26 36;
+  --bg-wash-rgb: 32 37 50;
+  --text-ink-rgb: 245 246 250;
+  --text-body-rgb: 184 191 208;
+  --text-whisper-rgb: 120 129 148;
+  --border-rule: rgba(245, 246, 250, 0.09);
+  --border-rule-strong: rgba(245, 246, 250, 0.18);
+  --accent-gold-rgb: 240 180 68;
+  --accent-cobalt-rgb: 96 154 255;
+  --accent-vermilion-rgb: 251 106 86;
+  --accent-sage-rgb: 52 211 168;
+  --shadow-book: 0 28px 70px -22px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-float: 0 14px 36px -12px rgba(0, 0, 0, 0.65);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+  background-color: rgb(var(--bg-paper-rgb));
+  color: rgb(var(--text-ink-rgb));
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.gallery-stage-bg {
+  background:
+    radial-gradient(ellipse 72% 60% at 50% 45%, rgba(196, 127, 18, 0.08), transparent 72%),
+    radial-gradient(ellipse 55% 45% at 85% 20%, rgba(37, 99, 235, 0.06), transparent 65%),
+    linear-gradient(180deg, #f8f6f1 0%, #ece8df 100%);
+}
+
+.dark .gallery-stage-bg {
+  background:
+    radial-gradient(ellipse 72% 62% at 50% 44%, rgba(240, 180, 68, 0.10), transparent 70%),
+    radial-gradient(ellipse 58% 48% at 80% 18%, rgba(96, 154, 255, 0.08), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 20% 82%, rgba(52, 211, 168, 0.06), transparent 65%),
+    linear-gradient(180deg, #0e1119 0%, #080a0f 100%);
+}
+
+/* Crisp Retina CSS2D 3D Museum Annotations */
+.geb-label {
+  pointer-events: none;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 9999px;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.45);
+}
+
+.geb-label-dark {
+  background: rgba(14, 17, 25, 0.84);
+  border: 1px solid rgba(245, 246, 250, 0.16);
+  color: #f5f6fa;
+}
+
+.geb-label-light {
+  background: rgba(255, 255, 253, 0.92);
+  border: 1px solid rgba(17, 19, 24, 0.14);
+  color: #111318;
+}
+
+.geb-label-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-rule-strong);
+  border-radius: 9999px;
+}
