@@ -23,8 +23,18 @@ import {
   buildAct8BloopMirrorWorld,
   buildHeroGoldenBraidWorld,
 } from './worldsActs5to8';
+import {
+  buildFormalChessWorld,
+  buildGodelTruthDomeWorld,
+  buildMatterToMindWorld,
+} from './worldsGuide';
 
-export type WorldKey = ToyId | 'hero-braid';
+export type WorldKey =
+  | ToyId
+  | 'hero-braid'
+  | 'guide-neurons'
+  | 'guide-chess'
+  | 'guide-godel-dome';
 
 interface Interactive3DCanvasProps {
   worldKey: WorldKey;
@@ -42,6 +52,12 @@ function createWorld(
   switch (worldKey) {
     case 'hero-braid':
       return buildHeroGoldenBraidWorld(isDark);
+    case 'guide-neurons':
+      return buildMatterToMindWorld(isDark);
+    case 'guide-chess':
+      return buildFormalChessWorld(isDark);
+    case 'guide-godel-dome':
+      return buildGodelTruthDomeWorld(isDark);
     case 'mu-puzzle':
       return buildAct1StaircaseWorld(state, isDark);
     case 'pq-isomorphism':
@@ -274,7 +290,7 @@ export const Interactive3DCanvas: React.FC<Interactive3DCanvasProps> = ({
           <button
             onClick={() => setShowLabels((v) => !v)}
             aria-pressed={showLabels}
-            className="flex items-center gap-1 rounded-full border border-rule-strong bg-card/85 px-2.5 py-1.5 font-sans text-[11px] font-semibold text-ink backdrop-blur-md hover:bg-wash transition"
+            className="flex items-center gap-1 rounded-full border border-rule-strong bg-card/95 px-2.5 py-1.5 font-sans text-[11px] font-semibold text-ink shadow-sm hover:bg-wash transition"
             title="Toggle 3D callouts"
           >
             {showLabels ? <Eye className="h-3.5 w-3.5 text-gold" /> : <EyeOff className="h-3.5 w-3.5 text-whisper" />}
@@ -282,7 +298,7 @@ export const Interactive3DCanvas: React.FC<Interactive3DCanvasProps> = ({
           </button>
           <button
             onClick={() => setPaused((p) => !p)}
-            className="flex items-center gap-1 rounded-full border border-rule-strong bg-card/85 px-2.5 py-1.5 font-mono text-[10px] font-bold text-ink backdrop-blur-md hover:bg-wash transition"
+            className="flex items-center gap-1 rounded-full border border-rule-strong bg-card/95 px-2.5 py-1.5 font-mono text-[10px] font-bold text-ink shadow-sm hover:bg-wash transition"
           >
             {paused ? <Play className="h-3 w-3 text-sage" /> : <Pause className="h-3 w-3 text-gold" />}
           </button>

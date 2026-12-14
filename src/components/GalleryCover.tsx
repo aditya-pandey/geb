@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDown, ArrowRight, CheckCircle2, ExternalLink, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowRight, BookOpen, CheckCircle2, ExternalLink, Sparkles } from 'lucide-react';
 import { ALL_ACTS } from '../data/acts';
 import { DEFAULT_INTERACTIVE_STATE } from '../three/gebSceneUtils';
 import { Interactive3DCanvas } from '../three/Interactive3DCanvas';
@@ -8,6 +8,8 @@ interface GalleryCoverProps {
   isDark: boolean;
   completedActIds: Set<string>;
   onSelectAct: (actId: string) => void;
+  onOpenIntro: () => void;
+  onOpenLogic: () => void;
 }
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
@@ -27,6 +29,8 @@ export const GalleryCover: React.FC<GalleryCoverProps> = ({
   isDark,
   completedActIds,
   onSelectAct,
+  onOpenIntro,
+  onOpenLogic,
 }) => {
   const nextAct = ALL_ACTS.find((a) => !completedActIds.has(a.id)) ?? ALL_ACTS[0];
 
@@ -56,22 +60,37 @@ export const GalleryCover: React.FC<GalleryCoverProps> = ({
 
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <button
-                onClick={() => onSelectAct(nextAct.id)}
+                onClick={onOpenIntro}
                 className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 font-sans text-xs sm:text-sm font-bold text-stone-950 shadow-float hover:brightness-110 transition"
+              >
+                <BookOpen className="h-4 w-4" />
+                <span>Start Here: Beginner’s Intro</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+
+              <button
+                onClick={onOpenLogic}
+                className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-gold/12 px-4 py-2.5 font-sans text-xs sm:text-sm font-semibold text-gold hover:bg-gold/20 transition"
+              >
+                <span>Lesson 1: Logic</span>
+              </button>
+
+              <button
+                onClick={() => onSelectAct(nextAct.id)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-rule-strong bg-card px-4 py-2.5 font-sans text-xs font-semibold text-ink hover:border-gold transition"
               >
                 <span>
                   {completedActIds.size === 0
-                    ? 'Enter Act I · The MU-Puzzle'
+                    ? 'Jump to Act I'
                     : `Continue Act ${ROMAN[nextAct.actNumber - 1]}`}
                 </span>
-                <ArrowRight className="h-4 w-4" />
               </button>
 
               <a
                 href="https://www.youtube.com/playlist?list=PLdcw5wvaQEomvQjXjBo3L7cEqZ8xNECyA"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-rule-strong bg-card px-4 py-2.5 font-sans text-xs font-semibold text-ink hover:border-gold transition"
+                className="inline-flex items-center gap-1.5 rounded-full border border-rule-strong bg-card px-3.5 py-2.5 font-sans text-xs font-semibold text-whisper hover:text-ink hover:border-gold transition"
               >
                 <span>MIT Playlist</span>
                 <ExternalLink className="h-3.5 w-3.5" />
