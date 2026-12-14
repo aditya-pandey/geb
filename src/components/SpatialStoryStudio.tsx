@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -12,8 +12,8 @@ import {
 } from 'lucide-react';
 import { ALL_ACTS, getActById } from '../data/acts';
 import { DialogueLine } from '../types/story';
-import { DEFAULT_INTERACTIVE_STATE, GEBInteractiveState } from '../three/gebSceneUtils';
-import { Interactive3DCanvas } from '../three/Interactive3DCanvas';
+import { DEFAULT_INTERACTIVE_STATE, GEBInteractiveState } from '../types/interactive';
+import { InteractiveExplorableStage } from '../explorables/InteractiveExplorableStage';
 import { TactileControlDock } from './TactileControlDock';
 import { playSoftClick } from '../utils/bachSynth';
 
@@ -104,46 +104,6 @@ export const SpatialStoryStudio: React.FC<SpatialStoryStudioProps> = ({
     setState((prev) => ({ ...prev, ...patch }));
   }, []);
 
-  // Only rebuild WebGL geometry when structural counts/modes change (keep smooth animations unbroken!)
-  const rebuildKey = useMemo(() => {
-    switch (act.toyId) {
-      case 'mu-puzzle':
-        return state.muString;
-      case 'pq-isomorphism':
-        return `${state.act2Mode}-${state.pqLeft}-${state.pqMid}-${state.pqCorrupted}`;
-      case 'recursion-labyrinth':
-        return `${state.act3Mode}-${state.treeDepth}-${state.treeAngle}`;
-      case 'phonograph-crab':
-        return `${state.act4Mode}-${state.playerGen}`;
-      case 'godel-encoder':
-        return state.tntFormula;
-      case 'quine-incompleteness':
-        return `${state.act6Mode}-${state.patchCount}`;
-      case 'ant-colony-loop':
-        return state.act7Mode;
-      case 'bloop-consciousness':
-        return `${state.act8Mode}-${state.loopKind}`;
-    }
-  }, [
-    act.toyId,
-    state.muString,
-    state.act2Mode,
-    state.pqLeft,
-    state.pqMid,
-    state.pqCorrupted,
-    state.act3Mode,
-    state.treeDepth,
-    state.treeAngle,
-    state.act4Mode,
-    state.playerGen,
-    state.tntFormula,
-    state.act6Mode,
-    state.patchCount,
-    state.act7Mode,
-    state.act8Mode,
-    state.loopKind,
-  ]);
-
   const activeBeat = sceneIdx >= 1 && sceneIdx <= act.beats.length ? act.beats[sceneIdx - 1] : null;
   const isDialogue = sceneIdx === 0;
   const isRiddle = sceneIdx === totalScenes - 1;
@@ -178,11 +138,10 @@ export const SpatialStoryStudio: React.FC<SpatialStoryStudioProps> = ({
           </div>
         </div>
 
-        {/* Live Interactive 3D World */}
-        <div className="relative h-[340px] sm:h-[420px] lg:h-auto lg:flex-1 lg:min-h-[280px]">
-          <Interactive3DCanvas
+        {/* Live Interactive 2D/2.5D Explorable Stage */}
+        <div className="relative min-h-[340px] sm:min-h-[390px] lg:h-auto lg:flex-1 lg:min-h-[300px]">
+          <InteractiveExplorableStage
             worldKey={act.toyId}
-            rebuildKey={rebuildKey}
             interactiveState={state}
             isDark={isDark}
           />
@@ -302,7 +261,7 @@ export const SpatialStoryStudio: React.FC<SpatialStoryStudioProps> = ({
                   <Hand className="mt-0.5 h-4 w-4 text-gold shrink-0" />
                   <p className="text-xs leading-relaxed text-ink">
                     <strong className="font-mono text-[10px] uppercase tracking-wider text-gold mr-1.5">
-                      Play With 3D Stage ←
+                      Try Interactive Stage ←
                     </strong>
                     {activeBeat.tryThis}
                   </p>

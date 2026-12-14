@@ -84,7 +84,7 @@ export default function App() {
             ∞
           </span>
           <span className="font-display text-sm sm:text-base font-semibold tracking-tight text-ink whitespace-nowrap">
-            Gödel, Escher, Bach <span className="hidden md:inline italic text-gold font-medium text-sm ml-1">3D Odyssey</span>
+            Gödel, Escher, Bach <span className="hidden md:inline italic text-gold font-medium text-sm ml-1">Visual Odyssey</span>
           </span>
         </button>
 

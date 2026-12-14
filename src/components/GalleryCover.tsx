@@ -1,8 +1,8 @@
 import React from 'react';
 import { ArrowDown, ArrowRight, BookOpen, CheckCircle2, ExternalLink, Sparkles } from 'lucide-react';
 import { ALL_ACTS } from '../data/acts';
-import { DEFAULT_INTERACTIVE_STATE } from '../three/gebSceneUtils';
-import { Interactive3DCanvas } from '../three/Interactive3DCanvas';
+import { DEFAULT_INTERACTIVE_STATE } from '../types/interactive';
+import { InteractiveExplorableStage } from '../explorables/InteractiveExplorableStage';
 
 interface GalleryCoverProps {
   isDark: boolean;
@@ -43,7 +43,7 @@ export const GalleryCover: React.FC<GalleryCoverProps> = ({
           <div className="max-w-lg space-y-4">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-card px-3 py-1 font-sans text-[11px] font-semibold tracking-wide text-gold">
               <Sparkles className="h-3.5 w-3.5 shrink-0" />
-              <span>MIT OCW · 8 Interactive 3D Stories</span>
+              <span>MIT OCW · 8 Interactive Visual Stories</span>
             </div>
 
             <h1 className="font-display text-4xl font-semibold leading-[1.06] tracking-[-0.02em] text-ink sm:text-5xl xl:text-[54px]">
@@ -53,7 +53,7 @@ export const GalleryCover: React.FC<GalleryCoverProps> = ({
             <p className="text-sm sm:text-[15px] leading-[1.68] text-body">
               Learn the world’s wildest book with zero math prerequisites — through{' '}
               <strong className="text-ink font-semibold">
-                Achilles &amp; Tortoise dialogues, interactive 3D paradoxes, and live Bach canons
+                Achilles &amp; Tortoise dialogues, interactive visual paradoxes, and live Bach canons
               </strong>
               .
             </p>
@@ -104,24 +104,20 @@ export const GalleryCover: React.FC<GalleryCoverProps> = ({
           </div>
         </div>
 
-        {/* Right 3D Golden Möbius Sculpture (Zero overlap with text!) */}
-        <div className="order-1 lg:order-2 lg:col-span-7 relative h-[250px] sm:h-[320px] lg:h-full w-full">
-          <Interactive3DCanvas
+        {/* Right Interactive Eternal Golden Braid Centerpiece */}
+        <div className="order-1 lg:order-2 lg:col-span-7 relative min-h-[290px] sm:min-h-[340px] lg:h-full w-full">
+          <InteractiveExplorableStage
             worldKey="hero-braid"
             interactiveState={DEFAULT_INTERACTIVE_STATE}
             isDark={isDark}
-            hideHud
           />
-          <div className="pointer-events-none absolute bottom-3 right-4 hidden sm:block rounded-full border border-rule bg-card/85 px-3 py-1 font-sans text-[10.5px] font-medium text-whisper backdrop-blur-md">
-            Drag to orbit · 3D Strange Loop
-          </div>
         </div>
       </div>
 
       {/* BOTTOM 8-ACT EXHIBITION STRIP (Zero ellipsis truncation on Desktop & Mobile!) */}
       <div className="relative z-10 shrink-0 border-t border-rule bg-cream/90 px-4 py-3.5 backdrop-blur-xl sm:px-8">
         <div className="mb-2 flex items-center justify-between font-sans text-[11px] font-semibold uppercase tracking-wider text-whisper">
-          <span>Choose Any Act to Enter Its 3D World</span>
+          <span>Choose Any Act to Enter Its Interactive Lab</span>
           <span className="hidden lg:inline">8 Interactive Chapters</span>
         </div>
 

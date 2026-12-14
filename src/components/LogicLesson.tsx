@@ -13,8 +13,8 @@ import {
   Sparkles,
   XCircle,
 } from 'lucide-react';
-import { DEFAULT_INTERACTIVE_STATE } from '../three/gebSceneUtils';
-import { Interactive3DCanvas } from '../three/Interactive3DCanvas';
+import { DEFAULT_INTERACTIVE_STATE } from '../types/interactive';
+import { InteractiveExplorableStage } from '../explorables/InteractiveExplorableStage';
 import { playSoftClick } from '../utils/bachSynth';
 
 interface LogicLessonProps {
@@ -182,7 +182,7 @@ export const LogicLesson: React.FC<LogicLessonProps> = ({
           {[
             { num: '1', label: 'Logic & Syllogisms' },
             { num: '2', label: 'Truth vs. Validity' },
-            { num: '3', label: 'Formal Systems (3D)' },
+            { num: '3', label: 'Formal Systems Lab' },
             { num: '4', label: 'Gödel’s Gap & Quiz' },
           ].map((item) => (
             <div
@@ -502,29 +502,23 @@ export const LogicLesson: React.FC<LogicLessonProps> = ({
           </p>
         </div>
 
-        {/* Live 3D Chessboard + Logic Crystals Guide Figure */}
+        {/* Live Playable Chessboard Formal System Explorable */}
         <div className="rounded-2xl border border-rule bg-card overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule px-5 py-3 bg-cream/60">
             <div className="flex items-center gap-2">
               <Layers className="h-4 w-4 text-gold" />
               <span className="font-sans text-xs font-bold text-ink">
-                Interactive 3D Guide · Chess Rules = Formal Inference Rules
+                Playable Formal System · Test Legal vs. Illegal Chess Moves
               </span>
             </div>
-            <span className="font-mono text-[10.5px] text-whisper">Drag to orbit · Scroll to zoom</span>
+            <span className="font-mono text-[10.5px] text-whisper">Tap squares to move Bishop</span>
           </div>
-          <div className="relative h-[300px] sm:h-[360px] w-full">
-            <Interactive3DCanvas
+          <div className="relative w-full">
+            <InteractiveExplorableStage
               worldKey="guide-chess"
               interactiveState={DEFAULT_INTERACTIVE_STATE}
               isDark={isDark}
             />
-          </div>
-          <div className="border-t border-rule px-5 py-3 text-xs text-body bg-paper/60">
-            Watch the brass <strong className="text-gold">Bishop</strong> glide strictly along its
-            legal emerald diagonal—just like the floating{' '}
-            <span className="font-mono text-ink">A → B</span> inference rule legally derives theorem{' '}
-            <span className="font-mono font-bold text-sage">B</span>.
           </div>
         </div>
 
@@ -687,16 +681,16 @@ export const LogicLesson: React.FC<LogicLessonProps> = ({
         </div>
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 items-stretch">
-          {/* 3D Truth vs Provability Sculpture */}
+          {/* Interactive Truth vs Provability Map */}
           <div className="lg:col-span-7 rounded-2xl border border-rule bg-card overflow-hidden flex flex-col">
             <div className="flex items-center justify-between border-b border-rule px-4 py-2.5 bg-cream/60">
               <span className="font-sans text-xs font-bold text-ink">
-                Interactive 3D Diagram · Truth vs. Provability
+                Interactive Map · Truth vs. Provability
               </span>
-              <span className="font-mono text-[10px] text-whisper">Orbit to inspect G</span>
+              <span className="font-mono text-[10px] text-whisper">Test Gödel’s Trap</span>
             </div>
-            <div className="relative h-[290px] sm:h-[340px] w-full flex-1">
-              <Interactive3DCanvas
+            <div className="relative min-h-[290px] w-full flex-1">
+              <InteractiveExplorableStage
                 worldKey="guide-godel-dome"
                 interactiveState={DEFAULT_INTERACTIVE_STATE}
                 isDark={isDark}
@@ -907,7 +901,7 @@ export const LogicLesson: React.FC<LogicLessonProps> = ({
             on three letters (<span className="font-mono text-ink">M, I, U</span>).{' '}
             <strong className="text-gold">
               Don’t look up the solution immediately—try playing with it yourself right now in our
-              3D studio!
+              interactive studio!
             </strong>
           </p>
         </div>
@@ -923,9 +917,9 @@ export const LogicLesson: React.FC<LogicLessonProps> = ({
               Act I: The MU-Puzzle &amp; Jumping Outside the System
             </h3>
             <p className="text-xs sm:text-sm leading-relaxed text-body">
-              Now put Lesson 1 into action! Step into the 3D Spiral Staircase, test the MIU rules
-              yourself, and discover the surprising boundary between what a formal system can
-              generate and what it cannot.
+              Now put Lesson 1 into action! Step into the interactive MU-Puzzle workshop, test the
+              MIU rules yourself, and discover the surprising boundary between what a formal system
+              can generate and what it cannot.
             </p>
           </div>
 

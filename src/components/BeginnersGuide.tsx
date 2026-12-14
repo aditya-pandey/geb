@@ -13,8 +13,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { ALL_ACTS } from '../data/acts';
-import { DEFAULT_INTERACTIVE_STATE } from '../three/gebSceneUtils';
-import { Interactive3DCanvas } from '../three/Interactive3DCanvas';
+import { DEFAULT_INTERACTIVE_STATE } from '../types/interactive';
+import { InteractiveExplorableStage } from '../explorables/InteractiveExplorableStage';
 import { playSoftClick } from '../utils/bachSynth';
 import { LogicLesson } from './LogicLesson';
 
@@ -206,7 +206,7 @@ export const BeginnersGuide: React.FC<BeginnersGuideProps> = ({
               className="inline-flex items-center gap-2 rounded-xl border border-rule-strong bg-paper/70 px-3.5 py-2 font-sans text-xs font-semibold text-ink hover:border-gold hover:text-gold transition"
             >
               <span className="font-mono text-[10.5px] font-bold text-gold">03</span>
-              <span>Act I: The MU-Puzzle (3D)</span>
+              <span>Act I: The MU-Puzzle</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -305,19 +305,19 @@ export const BeginnersGuide: React.FC<BeginnersGuideProps> = ({
                   </div>
                 </div>
 
-                {/* Live Interactive 3D Figure: Neurons -> Emergent Conscious Mind */}
+                {/* Live Interactive Explorable: Neurons -> Emergent Conscious Mind */}
                 <div className="lg:col-span-6 rounded-2xl border border-rule bg-card overflow-hidden flex flex-col">
                   <div className="flex items-center justify-between border-b border-rule px-4 py-2.5 bg-cream/60">
                     <div className="flex items-center gap-2">
                       <Layers className="h-3.5 w-3.5 text-gold" />
                       <span className="font-sans text-xs font-bold text-ink">
-                        3D Visual Guide · Matter Becoming Mind
+                        Interactive Visual · Matter Becoming Mind
                       </span>
                     </div>
-                    <span className="font-mono text-[10px] text-whisper">Drag to orbit</span>
+                    <span className="font-mono text-[10px] text-whisper">Tap layers to zoom</span>
                   </div>
-                  <div className="relative h-[300px] sm:h-[360px] lg:h-full lg:min-h-[360px] w-full flex-1">
-                    <Interactive3DCanvas
+                  <div className="relative min-h-[340px] w-full flex-1">
+                    <InteractiveExplorableStage
                       worldKey="guide-neurons"
                       interactiveState={DEFAULT_INTERACTIVE_STATE}
                       isDark={isDark}

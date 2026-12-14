@@ -11,7 +11,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { ToyId } from '../types/story';
-import { GEBInteractiveState } from '../three/gebSceneUtils';
+import { GEBInteractiveState } from '../types/interactive';
 import {
   playCrabCanonSequence,
   playRisingCanonSequence,
@@ -191,13 +191,13 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
             onClick={() => onPatchState({ act2Mode: 'bridge' })}
             className={state.act2Mode === 'bridge' ? activePill : pillBtn}
           >
-            3D Bridge
+            Bridge
           </button>
           <button
             onClick={() => onPatchState({ act2Mode: 'geometry' })}
             className={state.act2Mode === 'geometry' ? activePill : pillBtn}
           >
-            3D Curved Space
+            Curved Space
           </button>
         </div>
 
@@ -263,13 +263,13 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
             onClick={() => onPatchState({ act3Mode: 'portals' })}
             className={state.act3Mode === 'portals' ? activePill : pillBtn}
           >
-            3D Portal Tunnel
+            Story Frames
           </button>
           <button
             onClick={() => onPatchState({ act3Mode: 'tree' })}
             className={state.act3Mode === 'tree' ? activePill : pillBtn}
           >
-            3D Crystal Tree
+            Fractal Tree
           </button>
         </div>
 
@@ -359,13 +359,13 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
             onClick={() => onPatchState({ act4Mode: 'phonograph' })}
             className={state.act4Mode === 'phonograph' ? activePill : pillBtn}
           >
-            3D Phonograph
+            Phonograph
           </button>
           <button
             onClick={() => onPatchState({ act4Mode: 'crab' })}
             className={state.act4Mode === 'crab' ? activePill : pillBtn}
           >
-            3D Crab Canon ♪
+            Crab Canon ♪
           </button>
         </div>
 
@@ -450,7 +450,7 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
             }}
             className={state.twoLevelFlip ? 'rounded-full bg-cobalt px-3.5 py-1.5 font-mono text-[11px] font-bold text-white' : pillBtn}
           >
-            {state.twoLevelFlip ? 'Viewing Proof Space ↺' : 'Flip 3D Two-Level View'}
+            {state.twoLevelFlip ? 'Viewing Proof Space ↺' : 'Flip Two-Level View'}
           </button>
         </div>
       </div>
@@ -557,18 +557,18 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
             onClick={() => onPatchState({ act7Mode: 'ants' })}
             className={state.act7Mode === 'ants' ? activePill : pillBtn}
           >
-            3D Ant Mound
+            Ant Colony
           </button>
           <button
             onClick={() => onPatchState({ act7Mode: 'mobius' })}
             className={state.act7Mode === 'mobius' ? activePill : pillBtn}
           >
-            3D Golden Möbius
+            Möbius Strip
           </button>
         </div>
 
         {state.act7Mode === 'ants' ? (
-          <div className="flex flex-1 max-w-lg items-center gap-3">
+          <div className="flex w-full sm:w-auto sm:flex-1 max-w-lg items-center gap-2.5 min-w-0">
             <span className="font-mono text-[10px] text-gold shrink-0">Micro Ants</span>
             <input
               type="range"
@@ -576,7 +576,7 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
               max={100}
               value={state.antZoom}
               onChange={(e) => onPatchState({ antZoom: Number(e.target.value) })}
-              className="w-full accent-emerald-400"
+              className="min-w-0 flex-1 accent-emerald-400"
             />
             <span className="font-mono text-[10px] text-sage shrink-0">Macro Mind</span>
             <span className="hidden xl:inline truncate max-w-[200px] text-[11px] italic text-body">
@@ -585,7 +585,7 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
           </div>
         ) : (
           <span className="font-mono text-[11px] text-body">
-            Drag to orbit — crimson traveler visits both faces without crossing an edge!
+            Watch the ant visit both sides seamlessly without ever crossing an edge!
           </span>
         )}
       </div>
@@ -600,13 +600,13 @@ export const TactileControlDock: React.FC<TactileControlDockProps> = ({
           onClick={() => onPatchState({ act8Mode: 'mirror' })}
           className={state.act8Mode === 'mirror' ? activePill : pillBtn}
         >
-          3D Mirror “I”
+          Mirror “I”
         </button>
         <button
           onClick={() => onPatchState({ act8Mode: 'bloop' })}
           className={state.act8Mode === 'bloop' ? activePill : pillBtn}
         >
-          3D BlooP vs FlooP
+          BlooP vs FlooP
         </button>
       </div>
 
